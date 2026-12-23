@@ -1,0 +1,573 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+import Link from 'next/link'
+import Image from 'next/image'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import CountUp from 'react-countup'
+import {
+  ArrowForward,
+  ArrowOutward,
+  AutoAwesome,
+  Bolt,
+  Insights,
+  Layers,
+  Public,
+  Tv,
+  Videocam,
+  SportsEsports,
+  Campaign,
+  GraphicEq,
+  Hub,
+} from '@mui/icons-material'
+import Header from './components/Header'
+import Hero from './components/Hero'
+import Footer from './components/Footer'
+import { MagneticButton, usePrefersReducedMotion } from './components/MotionPrimitives'
+import {
+  KineticHeading,
+  KineticParagraph,
+  KineticLink,
+} from './components/KineticTypography'
+
+gsap.registerPlugin(ScrollTrigger)
+
+const CLIENT_LOGOS = [
+  { name: 'Amazon', src: '/Amazon-brand.png' },
+  { name: 'Intel', src: '/Intel-logo.svg.png' },
+  { name: 'Cisco', src: '/Cisco_logo.svg' },
+  { name: 'Lenovo', src: '/lenovo-brand.svg' },
+  { name: 'TVS Motor', src: '/TVS_Motor_logo.svg.png' },
+  { name: 'Bajaj', src: '/Bajaj-brand.svg' },
+  { name: 'Taj', src: '/Taj-logo.svg' },
+  { name: 'Zeiss', src: '/Zeiss_logo.svg.png' },
+  { name: 'Toshiba', src: '/Toshiba_logo.svg.png' },
+  { name: 'TVS Emerald', src: '/tvs_emerald_logo.webp' },
+  { name: 'Shriram', src: '/shreeram-logo.webp' },
+]
+
+const SERVICES = [
+  {
+    title: 'Programmatic Display',
+    tag: '01 / DISPLAY',
+    desc: 'High-impact rich media & precision audience targeting across premium global publishers.',
+    href: '/display',
+    icon: Layers,
+    accent: '#7c3aed',
+  },
+  {
+    title: 'Connected TV (CTV)',
+    tag: '02 / CTV',
+    desc: 'Living-room storytelling on premium OTT & streaming screens with deterministic attribution.',
+    href: '/ctv',
+    icon: Tv,
+    accent: '#22d3ee',
+  },
+  {
+    title: 'Video & OLV',
+    tag: '03 / VIDEO',
+    desc: 'Cinema-grade interactive video campaigns engineered for viewability and brand lift.',
+    href: '/video',
+    icon: Videocam,
+    accent: '#f59e0b',
+  },
+  {
+    title: 'DOOH',
+    tag: '04 / OUT-OF-HOME',
+    desc: 'Dynamic digital billboards in airports, metro hubs, and urban landmarks.',
+    href: '/dooh',
+    icon: Public,
+    accent: '#10b981',
+  },
+  {
+    title: 'In-Game Advertising',
+    tag: '05 / GAMING',
+    desc: 'Non-intrusive, native 3D & rewarded placements inside top mobile and PC titles.',
+    href: '/in-game',
+    icon: SportsEsports,
+    accent: '#ec4899',
+  },
+  {
+    title: 'ABM & Intent Suite',
+    tag: '06 / B2B ABM',
+    desc: 'Account-based Display, CTV, Leads & Content Syndication for enterprise pipelines.',
+    href: '/abm-display',
+    icon: Hub,
+    accent: '#6366f1',
+  },
+  {
+    title: 'Native & Audio',
+    tag: '07 / NATIVE & AUDIO',
+    desc: 'Contextual editorial integration and programmatic podcast/streaming audio.',
+    href: '/native-advertising',
+    icon: GraphicEq,
+    accent: '#14b8a6',
+  },
+]
+
+const PROCESS_STEPS = [
+  {
+    step: '01',
+    title: 'Deterministic Intelligence',
+    desc: 'We map high-intent buyer cohorts using first-party signals, technographics, and AI-backed audience graphs.',
+    icon: Insights,
+  },
+  {
+    step: '02',
+    title: 'Creative Architecture',
+    desc: 'Our studio crafts modular, motion-first ad experiences tailored for every screen—from 65" CTVs to mobile.',
+    icon: AutoAwesome,
+  },
+  {
+    step: '03',
+    title: 'Omnichannel Activation',
+    desc: 'Synchronized programmatic deployment across Display, Video, CTV, DOOH, Audio, and In-Game inventory.',
+    icon: Bolt,
+  },
+  {
+    step: '04',
+    title: 'Real-Time Optimization',
+    desc: 'Continuous algorithmic bidding and creative rotation to maximize ROAS, pipeline velocity, and brand lift.',
+    icon: Campaign,
+  },
+]
+
+const FEATURED_CAMPAIGNS = [
+  {
+    client: 'Enterprise Cloud & AI',
+    title: 'Global ABM CTV + Display Surge',
+    metric: '3.8x Pipeline Velocity',
+    channel: 'ABM CTV • Programmatic Display',
+    gradient: 'from-violet-600/30 via-indigo-900/40 to-slate-950',
+  },
+  {
+    client: 'Automotive Flagship',
+    title: '3D Launch Experience & DOOH',
+    metric: '42M+ Verified Impressions',
+    channel: 'DOOH • Video • Rich Media',
+    gradient: 'from-cyan-500/25 via-slate-900/60 to-slate-950',
+  },
+  {
+    client: 'Consumer Electronics',
+    title: 'Omnichannel Festive Domination',
+    metric: '2.9x Return on Ad Spend',
+    channel: 'CTV • In-Game • Native',
+    gradient: 'from-amber-500/25 via-rose-950/40 to-slate-950',
+  },
+  {
+    client: 'Luxury Hospitality',
+    title: 'High-Net-Worth Traveler Targeting',
+    metric: '+64% Direct Bookings',
+    channel: 'Programmatic Video • Audio',
+    gradient: 'from-emerald-500/25 via-teal-950/40 to-slate-950',
+  },
+]
+
+const INDUSTRIES = [
+  'Enterprise SaaS & Cloud',
+  'Automotive & Mobility',
+  'Consumer Electronics',
+  'BFSI & FinTech',
+  'Luxury & Hospitality',
+  'Real Estate & Infrastructure',
+]
+
+const TESTIMONIALS = [
+  {
+    quote:
+      'AdBliss transformed our enterprise ABM strategy. Their combination of deterministic data and CTV creative lifted our qualified pipeline by over 3x.',
+    author: 'VP of Global Demand',
+    company: 'Fortune 500 Tech Partner',
+  },
+  {
+    quote:
+      'From DOOH to programmatic video, AdBliss executes with the precision of a trading desk and the craft of a boutique creative studio.',
+    author: 'Head of Brand Marketing',
+    company: 'Leading Automotive OEM',
+  },
+]
+
+export default function Home() {
+  const mainRef = useRef<HTMLDivElement>(null)
+  const horizontalRef = useRef<HTMLDivElement>(null)
+  const reduced = usePrefersReducedMotion()
+
+  useEffect(() => {
+    if (reduced || !mainRef.current) return
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('.reveal-section').forEach((section) => {
+        gsap.from(section, {
+          y: 40,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 84%',
+            once: true,
+          },
+        })
+      })
+
+      if (horizontalRef.current) {
+        const track = horizontalRef.current.querySelector('.horizontal-track') as HTMLElement | null
+        if (track && window.innerWidth >= 1024) {
+          gsap.to(track, {
+            x: () => -(track.scrollWidth - window.innerWidth + 160),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: horizontalRef.current,
+              pin: true,
+              scrub: 1,
+              end: () => `+=${track.scrollWidth - window.innerWidth + 240}`,
+            },
+          })
+        }
+      }
+    }, mainRef)
+
+    return () => ctx.revert()
+  }, [reduced])
+
+  return (
+    <div ref={mainRef} className="text-slate-100 min-h-screen">
+      <Header />
+
+      {/* 1. Cinematic Hero */}
+      <Hero />
+
+      {/* 2. Agency Introduction & Client Trust Marquee */}
+      <section className="reveal-section py-20 border-y border-white/10 bg-[#070811]/55">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid lg:grid-cols-12 gap-10 items-center mb-14">
+            <div className="lg:col-span-5">
+              <div className="font-mono-tech text-xs uppercase tracking-widest text-violet-300 mb-3">
+                01 / THE STUDIO
+              </div>
+              <KineticHeading
+                as="h2"
+                mode="words"
+                className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight"
+              >
+                Where Creative Craft Meets Programmatic Intelligence.
+              </KineticHeading>
+            </div>
+            <div className="lg:col-span-7 text-slate-300 text-lg leading-relaxed">
+              <KineticParagraph>
+                AdBliss Digital Media LLP is a next-generation digital marketing and creative technology studio. We unite deterministic audience data, AI-powered optimization, and high-impact storytelling to help ambitious brands dominate every screen.
+              </KineticParagraph>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-6 items-center">
+            {CLIENT_LOGOS.slice(0, 6).map((logo) => (
+              <div
+                key={logo.name}
+                className="h-16 rounded-xl studio-glass flex items-center justify-center p-3 opacity-80 hover:opacity-100 transition-opacity"
+              >
+                <Image
+                  src={logo.src}
+                  alt={logo.name}
+                  width={100}
+                  height={36}
+                  className="max-h-8 w-auto object-contain"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Services & Capabilities */}
+      <section className="reveal-section py-24 relative">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div>
+              <div className="font-mono-tech text-xs uppercase tracking-widest text-cyan-300 mb-3">
+                02 / CAPABILITIES
+              </div>
+              <KineticHeading
+                as="h2"
+                mode="chars"
+                className="font-display text-4xl sm:text-5xl font-bold text-white"
+              >
+                Omnichannel Media Architecture
+              </KineticHeading>
+            </div>
+            <p className="text-slate-400 max-w-md">
+              Full-funnel digital marketing solutions engineered for reach,
+              precision, and measurable revenue impact.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {SERVICES.map((service) => {
+              const Icon = service.icon
+              return (
+                <Link
+                  key={service.title}
+                  href={service.href}
+                  className="group rounded-2xl studio-glass studio-glass-hover p-7 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="font-mono-tech text-xs text-slate-400">
+                        {service.tag}
+                      </span>
+                      <div
+                        className="w-11 h-11 rounded-xl flex items-center justify-center border border-white/10"
+                        style={{ backgroundColor: `${service.accent}22` }}
+                      >
+                        <Icon sx={{ color: service.accent, fontSize: 22 }} />
+                      </div>
+                    </div>
+                    <h3 className="font-display text-2xl font-bold text-white mb-3 group-hover:text-violet-300 transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-slate-400 text-sm leading-relaxed mb-6">
+                      {service.desc}
+                    </p>
+                  </div>
+                  <div className="inline-flex items-center gap-2 text-sm font-semibold text-violet-300 group-hover:gap-3 transition-all">
+                    Explore Solution
+                    <ArrowOutward sx={{ fontSize: 16 }} />
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Creative Process */}
+      <section className="reveal-section py-24 bg-[#070811]/55 border-y border-white/10">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <div className="font-mono-tech text-xs uppercase tracking-widest text-violet-300 mb-3">
+              03 / METHODOLOGY
+            </div>
+            <KineticHeading
+              as="h2"
+              mode="words"
+              className="font-display text-4xl sm:text-5xl font-bold text-white mb-4"
+            >
+              How We Engineer Growth
+            </KineticHeading>
+            <p className="text-slate-400">
+              A disciplined four-stage creative and programmatic operating system.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PROCESS_STEPS.map((item) => {
+              const Icon = item.icon
+              return (
+                <div
+                  key={item.step}
+                  className="rounded-2xl studio-glass p-7 relative overflow-hidden"
+                >
+                  <div className="font-display text-5xl font-bold text-white/5 absolute top-4 right-5">
+                    {item.step}
+                  </div>
+                  <div className="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center mb-6">
+                    <Icon sx={{ color: '#a78bfa', fontSize: 22 }} />
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-white mb-3">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-slate-400 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Featured Campaigns & Portfolio (Horizontal Scroll on Desktop) */}
+      <section ref={horizontalRef} className="py-24 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <div className="font-mono-tech text-xs uppercase tracking-widest text-amber-300 mb-3">
+              04 / FEATURED WORK
+            </div>
+            <KineticHeading
+              as="h2"
+              mode="words"
+              className="font-display text-4xl sm:text-5xl font-bold text-white"
+            >
+              Campaigns That Move Markets
+            </KineticHeading>
+          </div>
+          <KineticLink
+            href="/cases"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-violet-300 hover:text-white transition-colors"
+          >
+            View All Case Studies
+            <ArrowForward sx={{ fontSize: 16 }} />
+          </KineticLink>
+        </div>
+
+        <div className="horizontal-track flex flex-col lg:flex-row gap-6 px-6 lg:px-16">
+          {FEATURED_CAMPAIGNS.map((camp) => (
+            <Link
+              key={camp.title}
+              href="/cases"
+              className={`lg:min-w-[440px] rounded-3xl studio-glass studio-glass-hover p-8 bg-gradient-to-br ${camp.gradient} flex flex-col justify-between min-h-[300px]`}
+            >
+              <div>
+                <div className="font-mono-tech text-xs uppercase tracking-widest text-slate-300 mb-4">
+                  {camp.client}
+                </div>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-3">
+                  {camp.title}
+                </h3>
+                <p className="font-mono-tech text-xs text-cyan-300">
+                  {camp.channel}
+                </p>
+              </div>
+              <div className="pt-8 border-t border-white/10 flex items-center justify-between">
+                <span className="font-display text-xl font-bold text-white">
+                  {camp.metric}
+                </span>
+                <ArrowOutward sx={{ color: '#a78bfa' }} />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. Client Results & Performance Metrics */}
+      <section className="reveal-section py-24 bg-[#070811]/55 border-y border-white/10">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+            {[
+              { end: 500, suffix: '+', label: 'Enterprise Clients' },
+              { end: 95, suffix: '%', label: 'Client Satisfaction' },
+              { end: 3.2, decimals: 1, suffix: 'x', label: 'Average ROI Lift' },
+              { end: 120, suffix: 'M+', label: 'Monthly Reach' },
+            ].map((stat) => (
+              <div key={stat.label} className="rounded-2xl studio-glass p-8">
+                <div className="font-display text-4xl sm:text-5xl font-bold chrome-text mb-2">
+                  <CountUp
+                    end={stat.end}
+                    decimals={stat.decimals || 0}
+                    duration={2.2}
+                    enableScrollSpy
+                    scrollSpyOnce
+                  />
+                  {stat.suffix}
+                </div>
+                <div className="font-mono-tech text-xs uppercase tracking-widest text-slate-400">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Industries Served */}
+      <section className="reveal-section py-24">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <div className="font-mono-tech text-xs uppercase tracking-widest text-emerald-300 mb-3">
+              05 / VERTICALS
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
+              Industries We Accelerate
+            </h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {INDUSTRIES.map((industry) => (
+              <div
+                key={industry}
+                className="rounded-2xl studio-glass px-6 py-5 flex items-center justify-between"
+              >
+                <span className="font-display font-semibold text-white">
+                  {industry}
+                </span>
+                <span className="w-2 h-2 rounded-full bg-violet-400" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Testimonials & Client Trust */}
+      <section className="reveal-section py-24 bg-[#070811]/55 border-y border-white/10">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="font-mono-tech text-xs uppercase tracking-widest text-violet-300 mb-3 text-center">
+            06 / CLIENT TRUST
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-white text-center mb-12">
+            Trusted by Category Leaders
+          </h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {TESTIMONIALS.map((t) => (
+              <div key={t.author} className="rounded-2xl studio-glass p-8">
+                <p className="text-lg text-slate-200 leading-relaxed mb-6">
+                  “{t.quote}”
+                </p>
+                <div className="font-display font-semibold text-white">
+                  {t.author}
+                </div>
+                <div className="font-mono-tech text-xs text-slate-400">
+                  {t.company}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Contact & Project Inquiry CTA */}
+      <section className="reveal-section py-28 relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.22), transparent 60%)',
+          }}
+        />
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+          <div className="font-mono-tech text-xs uppercase tracking-widest text-cyan-300 mb-4">
+            07 / START A PROJECT
+          </div>
+          <KineticHeading
+            as="h2"
+            mode="words"
+            className="font-display text-4xl sm:text-6xl font-bold text-white mb-6"
+          >
+            Ready to Scale Your Next Campaign?
+          </KineticHeading>
+          <p className="text-lg text-slate-300 mb-10 max-w-2xl mx-auto">
+            Partner with AdBliss Digital Media LLP for deterministic targeting,
+            creative strategy, and measurable performance.
+          </p>
+          <MagneticButton>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-3 px-9 py-4 rounded-full font-semibold text-white text-lg"
+              style={{
+                background:
+                  'linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #06b6d4 100%)',
+                boxShadow: '0 16px 40px -10px rgba(124, 58, 237, 0.7)',
+              }}
+            >
+              Book a Strategy Call
+              <ArrowForward />
+            </Link>
+          </MagneticButton>
+        </div>
+      </section>
+
+      {/* 10. Premium Footer */}
+      <Footer />
+    </div>
+  )
+}
