@@ -134,6 +134,16 @@ export default function Footer() {
                   Blog & Insights
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/careers"
+                  prefetch
+                  onMouseEnter={() => router.prefetch('/careers')}
+                  className="text-slate-400 hover:text-white transition-colors"
+                >
+                  Careers
+                </Link>
+              </li>
             </ul>
             <Link
               href="/contact"

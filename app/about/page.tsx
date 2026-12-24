@@ -627,23 +627,22 @@ const Page: React.FC = () => {
             {[
               {
                 city: 'Bengaluru',
-                address:
-                  '2nd Floor, Ojas Building, Shop 1316, D 9th Cross, 9th Main Rd, opp. to Tirumalagiri Venkateshwara Temple, above Harleys Fine Baking, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560078',
+                address: 'Ojas Building, 2nd Phase, J. P. Nagar, Bengaluru 560078',
+                gst: '29ACBFA8374J1ZZ',
               },
               {
                 city: 'Patna',
-                address:
-                  'zircon complax 3rd floor Anishabad,  oposite bharat petroleum Anishabad, Patna 800002',
+                address: 'Zircon Complex, 3rd Floor, Anishabad, Patna 800002',
+                gst: '10ACBFA8374J1ZI',
               },
               {
                 city: 'Gurugram',
-                address:
-                  'WOCO 1-5th Floor, 388, Udyog Vihar Phase 3 Rd, Phase III, Udyog Vihar, Sector 20, Gurugram, Haryana 122016',
+                address: 'WOCO, Udyog Vihar Phase III, Sector 20, Gurugram 122016',
+                gst: '06ACBFA8374J1Z7',
               },
               {
                 city: 'Dubai',
-                address:
-                  'Property Investment Office 4 - F1, Plot 516-0, Dubai Investment Park First, Dubai, UAE',
+                address: 'Office 4 - F1, Dubai Investment Park First, Dubai, UAE',
               },
             ].map((office, i) => (
               <Grid item xs={12} sm={6} md={3} key={i}>
@@ -667,6 +666,19 @@ const Page: React.FC = () => {
                   >
                     {office.address}
                   </Typography>
+                  {office.gst && (
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        fontFamily: 'monospace',
+                        fontWeight: 600,
+                        color: isLight ? '#6d28d9' : '#c4b5fd',
+                        letterSpacing: '0.03em',
+                      }}
+                    >
+                      GST: {office.gst}
+                    </Typography>
+                  )}
                 </Box>
               </Grid>
             ))}

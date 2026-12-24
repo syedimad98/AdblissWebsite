@@ -14,7 +14,6 @@ import {
   DarkMode,
 } from '@mui/icons-material'
 import { MagneticButton } from './MotionPrimitives'
-import { KineticLink } from './KineticTypography'
 import { useThemeMode } from './ThemeProvider'
 
 interface HeaderProps {
@@ -38,12 +37,17 @@ const ABM_LINKS = [
   { label: 'ABM Content Syndication', href: '/abm-syndication' },
 ]
 
-const COMPANY_LINKS = [
+const STUDIO_LINKS = [
   { label: 'Case Studies', href: '/cases' },
-  { label: 'About Us', href: '/about' },
   { label: 'Blog & Insights', href: '/blog' },
   { label: 'Ad Specs', href: '/Adspecs' },
   { label: 'Documentation', href: '/Documentation' },
+]
+
+const COMPANY_LINKS = [
+  { label: 'About Us', href: '/about' },
+  { label: 'Careers', href: '/careers' },
+  { label: 'Contact Us', href: '/contact' },
 ]
 
 export default function Header({ minimal = false }: HeaderProps) {
@@ -100,7 +104,8 @@ export default function Header({ minimal = false }: HeaderProps) {
             {[
               { id: 'solutions', label: 'Solutions', items: SOLUTIONS_LINKS },
               { id: 'abm', label: 'ABM Suite', items: ABM_LINKS },
-              { id: 'company', label: 'Studio', items: COMPANY_LINKS },
+              { id: 'studio', label: 'Studio', items: STUDIO_LINKS },
+              { id: 'company', label: 'Company', items: COMPANY_LINKS },
             ].map((group) => {
               const isOpen = openDropdown === group.id
               const hasActiveChild = group.items.some((item) => item.href === pathname)
@@ -175,26 +180,6 @@ export default function Header({ minimal = false }: HeaderProps) {
               )
             })}
 
-            <KineticLink
-              href="/cases"
-              className={`px-4 py-2 rounded-xl font-display text-[15px] font-bold tracking-tight transition-all ${
-                pathname === '/cases'
-                  ? 'text-white bg-violet-500/20 border border-violet-400/40'
-                  : 'text-slate-100 hover:text-white hover:bg-white/10 border border-transparent'
-              }`}
-            >
-              Work
-            </KineticLink>
-            <KineticLink
-              href="/contact"
-              className={`px-4 py-2 rounded-xl font-display text-[15px] font-bold tracking-tight transition-all ${
-                pathname === '/contact'
-                  ? 'text-white bg-violet-500/20 border border-violet-400/40'
-                  : 'text-slate-100 hover:text-white hover:bg-white/10 border border-transparent'
-              }`}
-            >
-              Contact
-            </KineticLink>
           </nav>
         )}
 
@@ -301,6 +286,24 @@ export default function Header({ minimal = false }: HeaderProps) {
             <div>
               <div className="font-mono-tech text-xs uppercase tracking-widest text-slate-400 mb-2">
                 Studio
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+                {STUDIO_LINKS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-white/10"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="font-mono-tech text-xs uppercase tracking-widest text-emerald-300 mb-2">
+                Company
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
                 {COMPANY_LINKS.map((item) => (

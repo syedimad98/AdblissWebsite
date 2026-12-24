@@ -1,263 +1,158 @@
 'use client'
 
-import { useRef, useMemo, useState, useEffect } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
-import { Float, Line, Sparkles } from '@react-three/drei'
-import * as THREE from 'three'
+import Image from 'next/image'
+import { motion } from 'framer-motion'
 import { usePrefersReducedMotion } from './MotionPrimitives'
 import { useThemeMode } from './ThemeProvider'
 
-function BrandGrowthCore({ isMobile }: { isMobile: boolean }) {
-  const groupRef = useRef<THREE.Group>(null)
-
-  useFrame((state) => {
-    if (!groupRef.current || document.hidden) return
-    const t = state.clock.getElapsedTime()
-    const scrollFactor =
-      typeof window !== 'undefined' ? window.scrollY * 0.00035 : 0
-    groupRef.current.rotation.y = t * 0.08 + state.pointer.x * 0.12
-    groupRef.current.rotation.x =
-      Math.sin(t * 0.12) * 0.08 + state.pointer.y * 0.08 + scrollFactor
-  })
-
-  return (
-    <group ref={groupRef} position={[1.8, 0.1, -1.2]}>
-      {/* Central deep-purple chrome-glass hub */}
-      <mesh>
-        <octahedronGeometry args={[0.72, 1]} />
-        <meshPhysicalMaterial
-          color="#32106B"
-          metalness={0.88}
-          roughness={0.14}
-          transparent
-          opacity={0.85}
-          emissive="#32106B"
-          emissiveIntensity={0.45}
-        />
-      </mesh>
-
-      {/* Orbital programmatic rings in electric violet & fuchsia */}
-      <mesh rotation={[Math.PI / 3, 0.2, 0]}>
-        <torusGeometry args={[1.65, 0.015, 16, 96]} />
-        <meshStandardMaterial
-          color="#8B2BFF"
-          emissive="#8B2BFF"
-          emissiveIntensity={0.65}
-        />
-      </mesh>
-
-      <mesh rotation={[-Math.PI / 4, 0.5, 0.3]}>
-        <torusGeometry args={[2.25, 0.012, 16, 96]} />
-        <meshStandardMaterial
-          color="#F02FAF"
-          emissive="#F02FAF"
-          emissiveIntensity={0.5}
-        />
-      </mesh>
-
-      {!isMobile && (
-        <mesh rotation={[Math.PI / 2.2, -0.3, 0]}>
-          <torusGeometry args={[2.85, 0.01, 12, 96]} />
-          <meshStandardMaterial
-            color="#FF91D5"
-            emissive="#FF91D5"
-            emissiveIntensity={0.35}
-          />
-        </mesh>
-      )}
-    </group>
-  )
-}
-
-function CampaignNodesAndStreams() {
-  const nodes = useMemo(
-    () => [
-      new THREE.Vector3(-2.6, 1.4, -1.8),
-      new THREE.Vector3(0.4, 2.1, -2.2),
-      new THREE.Vector3(3.4, 1.3, -1.6),
-      new THREE.Vector3(-2.1, -1.5, -1.4),
-      new THREE.Vector3(1.2, -1.9, -1.9),
-      new THREE.Vector3(3.6, -1.1, -2.1),
-    ],
-    []
-  )
-
-  const connections = useMemo(
-    () => [
-      [nodes[0], nodes[1]],
-      [nodes[1], nodes[2]],
-      [nodes[0], nodes[3]],
-      [nodes[3], nodes[4]],
-      [nodes[4], nodes[5]],
-      [nodes[1], nodes[4]],
-      [nodes[2], nodes[5]],
-    ],
-    [nodes]
-  )
-
-  const pulseRef = useRef<THREE.Mesh>(null)
-
-  useFrame((state) => {
-    if (!pulseRef.current || document.hidden) return
-    const t = (state.clock.getElapsedTime() * 0.25) % 1
-    pulseRef.current.position.lerpVectors(nodes[0], nodes[2], t)
-  })
-
-  return (
-    <group>
-      {nodes.map((pos, idx) => (
-        <Float key={idx} speed={1.2 + idx * 0.15} floatIntensity={0.35}>
-          <mesh position={pos}>
-            <sphereGeometry args={[0.075, 16, 16]} />
-            <meshStandardMaterial
-              color={idx % 2 === 0 ? '#F02FAF' : '#8B2BFF'}
-              emissive={idx % 2 === 0 ? '#F02FAF' : '#8B2BFF'}
-              emissiveIntensity={0.85}
-            />
-          </mesh>
-        </Float>
-      ))}
-
-      {connections.map((pair, idx) => (
-        <Line
-          key={idx}
-          points={[pair[0], pair[1]]}
-          color={idx % 2 === 0 ? '#8B2BFF' : '#F02FAF'}
-          transparent
-          opacity={0.22}
-          lineWidth={1}
-        />
-      ))}
-
-      {/* Traveling rose-pink data pulse */}
-      <mesh ref={pulseRef}>
-        <sphereGeometry args={[0.055, 12, 12]} />
-        <meshBasicMaterial color="#FF91D5" />
-      </mesh>
-    </group>
-  )
-}
-
-function MediaFramesAndGrowthGraph() {
-  const frames = useMemo(
-    () => [
-      { pos: [-3.2, 0.3, -2.6] as [number, number, number], rot: [0.1, 0.4, 0] as [number, number, number], size: [1.1, 0.65] as [number, number] },
-      { pos: [3.8, 0.6, -2.9] as [number, number, number], rot: [-0.08, -0.35, 0] as [number, number, number], size: [1.25, 0.72] as [number, number] },
-      { pos: [-1.4, 2.2, -3.1] as [number, number, number], rot: [0.15, 0.15, 0] as [number, number, number], size: [0.95, 0.55] as [number, number] },
-    ],
-    []
-  )
-
-  const bars = useMemo(() => [0.35, 0.55, 0.8, 1.15, 1.55], [])
-
-  return (
-    <group>
-      {frames.map((frame, idx) => (
-        <Float key={idx} speed={1.1} floatIntensity={0.25}>
-          <mesh position={frame.pos} rotation={frame.rot}>
-            <planeGeometry args={frame.size} />
-            <meshPhysicalMaterial
-              color="#FF91D5"
-              metalness={0.25}
-              roughness={0.12}
-              transparent
-              opacity={0.22}
-              side={THREE.DoubleSide}
-            />
-          </mesh>
-        </Float>
-      ))}
-
-      {/* Subtle upward analytics growth bars */}
-      <group position={[-3.4, -2.0, -2.5]} rotation={[0, 0.35, 0]}>
-        {bars.map((h, idx) => (
-          <mesh key={idx} position={[idx * 0.28, h / 2, 0]}>
-            <boxGeometry args={[0.14, h, 0.14]} />
-            <meshStandardMaterial
-              color={idx === bars.length - 1 ? '#F02FAF' : '#32106B'}
-              emissive={idx === bars.length - 1 ? '#FF91D5' : '#8B2BFF'}
-              emissiveIntensity={0.4}
-              transparent
-              opacity={0.55}
-            />
-          </mesh>
-        ))}
-      </group>
-    </group>
-  )
-}
+const FLOATING_ORBS = [
+  { top: '16%', right: '14%', size: 12, color: '#a78bfa', duration: 4.5, dx: 22, dy: -28 },
+  { top: '28%', right: '34%', size: 9, color: '#22d3ee', duration: 5.2, dx: -20, dy: 24 },
+  { top: '48%', right: '10%', size: 14, color: '#f472b6', duration: 5.8, dx: 18, dy: -32 },
+  { top: '64%', right: '26%', size: 10, color: '#818cf8', duration: 4.8, dx: -24, dy: -22 },
+  { top: '78%', right: '16%', size: 8, color: '#38bdf8', duration: 6.0, dx: 16, dy: 20 },
+  { top: '40%', right: '46%', size: 7, color: '#c084fc', duration: 5.0, dx: -14, dy: -18 },
+]
 
 export default function GlobalMarketingScene3D() {
   const reduced = usePrefersReducedMotion()
   const { themeMode } = useThemeMode()
   const isLight = themeMode === 'light'
-  const [webglOk, setWebglOk] = useState(true)
-  const [isMobile, setIsMobile] = useState(false)
-
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 768)
-    try {
-      const canvas = document.createElement('canvas')
-      const gl =
-        canvas.getContext('webgl') || canvas.getContext('experimental-webgl')
-      if (!gl) setWebglOk(false)
-    } catch {
-      setWebglOk(false)
-    }
-  }, [])
 
   return (
     <div
       aria-hidden="true"
       className="fixed inset-0 w-full h-full pointer-events-none z-0 overflow-hidden transition-colors duration-500"
-      style={{ backgroundColor: isLight ? '#f4f5fb' : '#090510' }}
+      style={{ backgroundColor: isLight ? '#f4f5fb' : '#070510' }}
     >
-      {reduced || !webglOk ? (
-        <div
-          className="absolute inset-0"
+      {/* Animated ambient studio glow */}
+      <motion.div
+        animate={
+          reduced
+            ? undefined
+            : {
+                scale: [1, 1.12, 0.96, 1],
+                opacity: [0.8, 1, 0.85, 0.8],
+              }
+        }
+        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute inset-0"
+        style={{
+          background: isLight
+            ? 'radial-gradient(circle at 76% 44%, rgba(124, 58, 237, 0.16), transparent 55%), radial-gradient(circle at 22% 78%, rgba(6, 182, 212, 0.1), transparent 50%)'
+            : 'radial-gradient(circle at 76% 44%, rgba(124, 58, 237, 0.34), transparent 56%), radial-gradient(circle at 60% 72%, rgba(236, 72, 153, 0.2), transparent 50%)',
+        }}
+      />
+
+      {/* Right-aligned animated 3D marketing scene across the whole site */}
+      <motion.div
+        animate={
+          reduced
+            ? undefined
+            : {
+                scale: [1.03, 1.1, 1.05, 1.03],
+                x: [0, -24, 12, 0],
+                y: [0, -20, 12, 0],
+                rotate: [0, -1.2, 1, 0],
+              }
+        }
+        transition={{
+          duration: 11,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+        className="absolute top-0 right-0 bottom-0 w-full lg:w-[66%] [mask-image:linear-gradient(to_right,transparent_0%,black_25%,black_100%)]"
+      >
+        <Image
+          src="/images/studio-bg-3d.jpg"
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 66vw"
+          className="object-cover object-center transition-all duration-500"
+          style={
+            isLight
+              ? {
+                  opacity: 0.65,
+                  mixBlendMode: 'multiply',
+                  filter: 'contrast(1.06) saturate(1.14)',
+                }
+              : {
+                  opacity: 0.72,
+                  mixBlendMode: 'screen',
+                  filter: 'invert(0.93) hue-rotate(180deg) saturate(1.45) contrast(1.15)',
+                }
+          }
+        />
+
+        {/* Sweeping holographic light sheen for video-like motion */}
+        {!reduced && (
+          <motion.div
+            animate={{ x: ['-120%', '160%'] }}
+            transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut', repeatDelay: 1.5 }}
+            className="absolute inset-y-0 w-1/2 pointer-events-none"
+            style={{
+              background: isLight
+                ? 'linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%)'
+                : 'linear-gradient(105deg, transparent 0%, rgba(167, 139, 250, 0.16) 50%, transparent 100%)',
+            }}
+          />
+        )}
+      </motion.div>
+
+      {/* Pulsing orbital halo behind the right-side 3D centerpiece */}
+      {!reduced && (
+        <motion.div
+          animate={{ scale: [0.92, 1.15, 0.92], opacity: isLight ? [0.18, 0.35, 0.18] : [0.25, 0.55, 0.25] }}
+          transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+          className="hidden lg:block absolute top-1/2 right-[18%] -translate-y-1/2 w-[360px] h-[360px] rounded-full pointer-events-none"
           style={{
-            background: isLight
-              ? 'radial-gradient(circle at 72% 35%, rgba(124, 58, 237, 0.12), transparent 50%), radial-gradient(circle at 25% 75%, rgba(6, 182, 212, 0.1), transparent 48%)'
-              : 'radial-gradient(circle at 72% 35%, rgba(139, 43, 255, 0.22), transparent 50%), radial-gradient(circle at 25% 75%, rgba(240, 47, 175, 0.14), transparent 48%)',
+            border: isLight
+              ? '1.5px solid rgba(124, 58, 237, 0.25)'
+              : '1.5px solid rgba(167, 139, 250, 0.35)',
+            boxShadow: isLight
+              ? '0 0 60px rgba(124, 58, 237, 0.12)'
+              : '0 0 80px rgba(124, 58, 237, 0.28)',
           }}
         />
-      ) : (
-        <Canvas
-          dpr={isMobile ? [1, 1.2] : [1, 1.5]}
-          camera={{ position: [0, 0, 6.5], fov: 45 }}
-          gl={{
-            antialias: true,
-            alpha: true,
-            powerPreference: 'high-performance',
-          }}
-        >
-          <ambientLight intensity={0.45} />
-          <directionalLight position={[5, 5, 5]} intensity={1.5} color="#FF91D5" />
-          <directionalLight position={[-5, -3, 3]} intensity={1.1} color="#8B2BFF" />
-          <pointLight position={[0, 2, 4]} intensity={1.1} color="#F02FAF" />
-
-          <BrandGrowthCore isMobile={isMobile} />
-          <CampaignNodesAndStreams />
-          {!isMobile && <MediaFramesAndGrowthGraph />}
-
-          <Sparkles
-            count={isMobile ? 22 : 42}
-            scale={[12, 7, 5]}
-            size={1.4}
-            speed={0.22}
-            opacity={0.35}
-            color="#FF91D5"
-          />
-        </Canvas>
       )}
 
-      {/* Readability overlay keeping center-left crisp for text */}
+      {/* Floating animated light orbs */}
+      {!reduced &&
+        FLOATING_ORBS.map((orb, idx) => (
+          <motion.span
+            key={idx}
+            animate={{
+              y: [0, orb.dy, -orb.dy * 0.4, 0],
+              x: [0, orb.dx, -orb.dx * 0.5, 0],
+              opacity: isLight ? [0.3, 0.65, 0.3] : [0.45, 0.95, 0.45],
+              scale: [1, 1.5, 0.9, 1],
+            }}
+            transition={{
+              duration: orb.duration,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+            style={{
+              position: 'absolute',
+              top: orb.top,
+              right: orb.right,
+              width: orb.size,
+              height: orb.size,
+              borderRadius: '9999px',
+              backgroundColor: orb.color,
+              boxShadow: `0 0 22px ${orb.color}`,
+            }}
+          />
+        ))}
+
+      {/* Left-to-right readability gradient */}
       <div
         className="absolute inset-0 pointer-events-none transition-all duration-500"
         style={{
           background: isLight
-            ? 'radial-gradient(circle at 30% 45%, rgba(244, 245, 251, 0.78) 0%, rgba(244, 245, 251, 0.5) 55%, rgba(244, 245, 251, 0.82) 100%)'
-            : 'radial-gradient(circle at 30% 45%, rgba(9, 5, 16, 0.72) 0%, rgba(9, 5, 16, 0.45) 55%, rgba(9, 5, 16, 0.78) 100%)',
+            ? 'linear-gradient(95deg, rgba(244, 245, 251, 0.96) 0%, rgba(244, 245, 251, 0.82) 38%, rgba(244, 245, 251, 0.15) 100%)'
+            : 'linear-gradient(95deg, rgba(7, 5, 16, 0.96) 0%, rgba(7, 5, 16, 0.8) 38%, rgba(7, 5, 16, 0.22) 100%)',
         }}
       />
     </div>
