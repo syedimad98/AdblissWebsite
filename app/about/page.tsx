@@ -637,11 +637,13 @@ const Page: React.FC = () => {
               },
               {
                 city: 'Gurugram',
-                address: '',
+                address:
+                  'WOCO 1-5th Floor, 388, Udyog Vihar Phase 3 Rd, Phase III, Udyog Vihar, Sector 20, Gurugram, Haryana 122016',
               },
               {
                 city: 'Dubai',
-                address: '',
+                address:
+                  'Property Investment Office 4 - F1, Plot 516-0, Dubai Investment Park First, Dubai, UAE',
               },
             ].map((office, i) => (
               <Grid item xs={12} sm={6} md={3} key={i}>
