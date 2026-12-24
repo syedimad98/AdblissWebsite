@@ -21,10 +21,16 @@ import {
 } from '@mui/icons-material'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import BrandLogo from '../components/BrandLogo'
+import { useThemeMode } from '../components/ThemeProvider'
 import Link from 'next/link'
 
 export default function NativeAdvertisingPage() {
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+  const sectionAlt = isLight ? '#f8fafc' : 'rgba(15, 17, 28, 0.85)'
+  const cardBg = isLight ? 'white' : 'rgba(18, 20, 34, 0.88)'
+  const chipBg = isLight ? 'grey.100' : 'rgba(255, 255, 255, 0.08)'
+
   return (
     <main>
       <Header />
@@ -184,7 +190,7 @@ export default function NativeAdvertisingPage() {
       </Box>
 
       {/* Stats Section */}
-      <Box sx={{ py: 12, bgcolor: '#f8fafc' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         {' '}
         <Container maxWidth="lg">
           {' '}
@@ -249,9 +255,6 @@ export default function NativeAdvertisingPage() {
           </Grid>{' '}
         </Container>{' '}
       </Box>
-
-      {/* Section-3 */}
-      <BrandLogo />
 
       {/* Features Section */}
       <Box sx={{ py: 12 }}>
@@ -338,7 +341,7 @@ export default function NativeAdvertisingPage() {
       </Box>
 
       {/* Ad Formats Section */}
-      <Box sx={{ py: 12, bgcolor: '#f8fafc' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: 'center', mb: 8 }}>
             <Typography variant="h3" sx={{ mb: 3, fontWeight: 800 }}>
@@ -517,7 +520,7 @@ export default function NativeAdvertisingPage() {
       </Box>
 
       {/* Targeting Options */}
-      <Box sx={{ py: 12, bgcolor: '#f8fafc' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Grid container spacing={6} alignItems="center">
             <Grid item xs={12} md={6}>
@@ -660,7 +663,7 @@ export default function NativeAdvertisingPage() {
                         key={idx}
                         label={example}
                         size="small"
-                        sx={{ bgcolor: 'grey.100', fontWeight: 500 }}
+                        sx={{ bgcolor: chipBg, color: 'text.primary', fontWeight: 500 }}
                       />
                     ))}
                   </Stack>
@@ -672,7 +675,7 @@ export default function NativeAdvertisingPage() {
       </Box>
 
       {/* Benefits Comparison */}
-      <Box sx={{ py: 12, bgcolor: '#f8fafc' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: 'center', mb: 8 }}>
             <Typography variant="h3" sx={{ mb: 3, fontWeight: 800 }}>
@@ -759,7 +762,7 @@ export default function NativeAdvertisingPage() {
                         sx={{
                           width: 8,
                           height: 8,
-                          bgcolor: '#e5e7eb',
+                          bgcolor: isLight ? '#e5e7eb' : 'rgba(255,255,255,0.1)',
                           borderRadius: '50%',
                         }}
                       />
@@ -780,7 +783,8 @@ export default function NativeAdvertisingPage() {
             <Grid item xs={12} md={6}>
               <Box
                 sx={{
-                  bgcolor: 'white',
+                  bgcolor: cardBg,
+                  border: isLight ? '1px solid rgba(15,23,42,0.08)' : '1px solid rgba(255,255,255,0.1)',
                   borderRadius: 3,
                   p: 4,
                   boxShadow: '0 8px 30px rgba(0,0,0,0.12)',
@@ -850,7 +854,7 @@ export default function NativeAdvertisingPage() {
       </Box>
 
       {/* Best Practices */}
-      <Box sx={{ py: 12, bgcolor: '#f8fafc' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: 'center', mb: 8 }}>
             <Typography variant="h3" sx={{ mb: 3, fontWeight: 800 }}>
@@ -964,7 +968,8 @@ export default function NativeAdvertisingPage() {
                   size="large"
                   endIcon={<ArrowForward />}
                   sx={{
-                    bgcolor: 'white',
+                    bgcolor: cardBg,
+                  border: isLight ? '1px solid rgba(15,23,42,0.08)' : '1px solid rgba(255,255,255,0.1)',
                     color: '#059669',
                     px: 6,
                     py: 2,

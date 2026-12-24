@@ -1,8 +1,10 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
+import { AnimatePresence, motion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import CountUp from 'react-countup'
@@ -109,26 +111,42 @@ const SERVICES = [
 const PROCESS_STEPS = [
   {
     step: '01',
+    tag: 'AUDIENCE GRAPH',
     title: 'Deterministic Intelligence',
     desc: 'We map high-intent buyer cohorts using first-party signals, technographics, and AI-backed audience graphs.',
+    metric: '94% Signal Precision',
+    signals: ['First-Party Cohorts', 'Intent & Technographics', 'Cross-Device Identity'],
+    bars: [62, 78, 91, 86, 96],
     icon: Insights,
   },
   {
     step: '02',
+    tag: 'CREATIVE STUDIO',
     title: 'Creative Architecture',
     desc: 'Our studio crafts modular, motion-first ad experiences tailored for every screen—from 65" CTVs to mobile.',
+    metric: '3.4x Engagement Lift',
+    signals: ['Dynamic DCO Templates', 'Interactive Rich Media', 'CTV & DOOH Motion'],
+    bars: [70, 84, 79, 93, 98],
     icon: AutoAwesome,
   },
   {
     step: '03',
+    tag: 'MULTI-DSP SYNC',
     title: 'Omnichannel Activation',
     desc: 'Synchronized programmatic deployment across Display, Video, CTV, DOOH, Audio, and In-Game inventory.',
+    metric: '120M+ Monthly Reach',
+    signals: ['CTV & OTT Streams', 'Global DOOH Billboards', 'Programmatic Display & Audio'],
+    bars: [74, 88, 95, 90, 99],
     icon: Bolt,
   },
   {
     step: '04',
+    tag: 'AI BIDDING',
     title: 'Real-Time Optimization',
     desc: 'Continuous algorithmic bidding and creative rotation to maximize ROAS, pipeline velocity, and brand lift.',
+    metric: '3.2x Average ROI Lift',
+    signals: ['Algorithmic Pacing', 'Creative Split Testing', 'Deterministic Attribution'],
+    bars: [68, 82, 90, 94, 100],
     icon: Campaign,
   },
 ]
@@ -189,8 +207,10 @@ const TESTIMONIALS = [
 ]
 
 export default function Home() {
+  const router = useRouter()
   const mainRef = useRef<HTMLDivElement>(null)
   const horizontalRef = useRef<HTMLDivElement>(null)
+  const [activeStep, setActiveStep] = useState(0)
   const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
@@ -261,21 +281,24 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-6 items-center">
-            {CLIENT_LOGOS.slice(0, 6).map((logo) => (
-              <div
-                key={logo.name}
-                className="h-16 rounded-xl studio-glass flex items-center justify-center p-3 opacity-80 hover:opacity-100 transition-opacity"
-              >
-                <Image
-                  src={logo.src}
-                  alt={logo.name}
-                  width={100}
-                  height={36}
-                  className="max-h-8 w-auto object-contain"
-                />
-              </div>
-            ))}
+          <div className="adbliss-marquee-wrap relative overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+            <div className="adbliss-marquee-track gap-6">
+              {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((logo, idx) => (
+                <div
+                  key={`${logo.name}-${idx}`}
+                  className="client-logo-card h-16 w-40 shrink-0 rounded-xl flex items-center justify-center px-4 py-3"
+                >
+                  <Image
+                    src={logo.src}
+                    alt={logo.name}
+                    width={100}
+                    height={36}
+                    unoptimized
+                    className="max-h-8 w-auto object-contain"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -309,6 +332,8 @@ export default function Home() {
                 <Link
                   key={service.title}
                   href={service.href}
+                  prefetch
+                  onMouseEnter={() => router.prefetch(service.href)}
                   className="group rounded-2xl studio-glass studio-glass-hover p-7 flex flex-col justify-between"
                 >
                   <div>
@@ -341,12 +366,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Creative Process */}
+      {/* 4. Interactive Intelligence & Creative Platform */}
       <section className="reveal-section py-24 bg-[#070811]/55 border-y border-white/10">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-14">
             <div className="font-mono-tech text-xs uppercase tracking-widest text-violet-300 mb-3">
-              03 / METHODOLOGY
+              03 / INTELLIGENCE PLATFORM
             </div>
             <KineticHeading
               as="h2"
@@ -356,33 +381,131 @@ export default function Home() {
               How We Engineer Growth
             </KineticHeading>
             <p className="text-slate-400">
-              A disciplined four-stage creative and programmatic operating system.
+              An interactive four-stage creative and programmatic operating system.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PROCESS_STEPS.map((item) => {
-              const Icon = item.icon
-              return (
-                <div
-                  key={item.step}
-                  className="rounded-2xl studio-glass p-7 relative overflow-hidden"
-                >
-                  <div className="font-display text-5xl font-bold text-white/5 absolute top-4 right-5">
-                    {item.step}
-                  </div>
-                  <div className="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center mb-6">
-                    <Icon sx={{ color: '#a78bfa', fontSize: 22 }} />
-                  </div>
-                  <h3 className="font-display text-xl font-bold text-white mb-3">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-slate-400 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              )
-            })}
+          <div className="grid lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-5 flex flex-col gap-3">
+              {PROCESS_STEPS.map((item, idx) => {
+                const Icon = item.icon
+                const isActive = activeStep === idx
+                return (
+                  <button
+                    key={item.step}
+                    type="button"
+                    onClick={() => setActiveStep(idx)}
+                    onMouseEnter={() => setActiveStep(idx)}
+                    className={`relative text-left rounded-2xl p-5 transition-all border cursor-pointer ${
+                      isActive
+                        ? 'studio-glass border-violet-400/50 shadow-lg'
+                        : 'border-white/10 hover:border-violet-400/30 opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <div className="flex items-center gap-4">
+                      <div
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                          isActive
+                            ? 'bg-violet-500/25 border border-violet-400/50'
+                            : 'bg-white/5 border border-white/10'
+                        }`}
+                      >
+                        <Icon sx={{ color: '#a78bfa', fontSize: 20 }} />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="font-mono-tech text-[11px] uppercase tracking-widest text-violet-300">
+                          {item.step} / {item.tag}
+                        </div>
+                        <div className="font-display text-lg font-bold text-white truncate">
+                          {item.title}
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="lg:col-span-7">
+              <AnimatePresence mode="wait">
+                {(() => {
+                  const current = PROCESS_STEPS[activeStep]
+                  const ActiveIcon = current.icon
+                  return (
+                    <motion.div
+                      key={current.step}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -12 }}
+                      transition={{ duration: 0.22, ease: 'easeOut' }}
+                      className="h-full rounded-3xl studio-glass p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-4 mb-6">
+                          <span className="font-mono-tech text-xs uppercase tracking-widest text-cyan-300 px-3 py-1 rounded-full border border-white/10">
+                            STAGE {current.step} • {current.tag}
+                          </span>
+                          <div className="w-12 h-12 rounded-2xl bg-violet-500/20 border border-violet-400/40 flex items-center justify-center">
+                            <ActiveIcon sx={{ color: '#a78bfa', fontSize: 24 }} />
+                          </div>
+                        </div>
+
+                        <h3 className="font-display text-3xl sm:text-4xl font-bold text-white mb-4">
+                          {current.title}
+                        </h3>
+                        <p className="text-slate-300 text-lg leading-relaxed mb-8">
+                          {current.desc}
+                        </p>
+
+                        <div className="flex flex-wrap gap-2.5 mb-8">
+                          {current.signals.map((sig) => (
+                            <span
+                              key={sig}
+                              className="font-mono-tech text-xs px-3.5 py-1.5 rounded-full studio-glass text-slate-200"
+                            >
+                              {sig}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                        <div>
+                          <div className="font-mono-tech text-xs uppercase tracking-widest text-slate-400 mb-1">
+                            BENCHMARK OUTCOME
+                          </div>
+                          <div className="font-display text-2xl sm:text-3xl font-bold chrome-text">
+                            {current.metric}
+                          </div>
+                        </div>
+
+                        <div className="flex items-end gap-2 h-14">
+                          {current.bars.map((val, i) => (
+                            <motion.div
+                              key={`${current.step}-${i}`}
+                              initial={{ height: 6 }}
+                              animate={{ height: `${Math.round(val * 0.52)}px` }}
+                              transition={{
+                                duration: 0.35,
+                                delay: i * 0.05,
+                                ease: 'easeOut',
+                              }}
+                              className="w-3 rounded-t-md"
+                              style={{
+                                background:
+                                  i === current.bars.length - 1
+                                    ? 'linear-gradient(180deg, #22d3ee 0%, #7c3aed 100%)'
+                                    : 'rgba(139, 92, 246, 0.45)',
+                              }}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )
+                })()}
+              </AnimatePresence>
+            </div>
           </div>
         </div>
       </section>

@@ -32,7 +32,7 @@ import DevicesIcon from '@mui/icons-material/Devices'
 import QueryStatsIcon from '@mui/icons-material/QueryStats'
 import AddIcon from '@mui/icons-material/Add'
 import RemoveIcon from '@mui/icons-material/Remove'
-import BrandLogo from '../components/BrandLogo'
+import { useThemeMode } from '../components/ThemeProvider'
 
 const Page = () => {
   const [expanded, setExpanded] = React.useState<number | null>(null)
@@ -72,6 +72,12 @@ const Page = () => {
         'Connected TV devices are hardware platforms that enable users to stream digital content directly on their televisions over the internet, bypassing traditional cable or satellite services. Examples of CTV devices include smart TVs with built-in streaming capabilities, streaming boxes like Apple TV, Roku, and Amazon Fire TV, and gaming consoles such as PlayStation and Xbox, which allow viewers to access streaming apps and services. These devices transform traditional television screens into versatile digital platforms for both entertainment and targeted advertising.',
     },
   ]
+
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+  const sectionAlt = isLight ? '#f8fafc' : 'rgba(15, 17, 28, 0.85)'
+  const chipBg = isLight ? 'grey.100' : 'rgba(255, 255, 255, 0.08)'
+  const faqColor = isLight ? '#0D1B2A' : '#f8fafc'
 
   return (
     <Box>
@@ -147,7 +153,7 @@ const Page = () => {
             mt: 1,
             mb: 4,
             mx: { xs: 2, md: 25 },
-            color: '#333',
+            color: isLight ? '#333' : '#cbd5e1',
             fontSize: { xs: '1.5rem', md: '2.8rem' },
             lineHeight: 1.5,
           }}
@@ -155,7 +161,7 @@ const Page = () => {
           Engage All Decision-Makers
         </Typography>
 
-        <Box sx={{ py: 3, bgcolor: 'grey.50' }}>
+        <Box sx={{ py: 3, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
           <Container maxWidth="lg">
             <Grid container spacing={4}>
               {[
@@ -186,10 +192,6 @@ const Page = () => {
           </Container>
         </Box>
       </Box>
-
-      {/* ==============Brand Logo */}
-
-      <BrandLogo />
 
       {/* section 3  */}
 
@@ -493,7 +495,7 @@ const Page = () => {
 
       {/* section =============    How ABM CTV Work */}
 
-      <Box sx={{ py: 12, bgcolor: 'grey.50' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: 'center', mb: 8 }}>
             <Typography variant="h3" sx={{ mb: 3, fontWeight: 700 }}>
@@ -553,109 +555,6 @@ const Page = () => {
                 </Box>
               </Grid>
             ))}
-          </Grid>
-        </Container>
-      </Box>
-
-      {/* Benefits Comparison */}
-      <Box sx={{ py: 12, bgcolor: '#f8fafc' }}>
-        <Container maxWidth="lg">
-          <Box sx={{ textAlign: 'center', mb: 8 }}>
-            <Typography variant="h3" sx={{ mb: 3, fontWeight: 800 }}>
-              ABM CTV vs Traditional TV Advertising
-            </Typography>
-            <Typography variant="h6" color="text.secondary">
-              See why account-based marketing on Connected TV (CTV) outperforms
-              traditional television ads.
-            </Typography>
-          </Box>
-          <Grid container spacing={4}>
-            <Grid item xs={12} md={6}>
-              <Card
-                sx={{
-                  p: 4,
-                  height: '100%',
-                  border: '1px solid #e5e7eb',
-                  boxShadow: '0 4px 20px rgba(5, 150, 105, 0.1)',
-                }}
-              >
-                <Typography
-                  variant="h4"
-                  sx={{ mb: 3, fontWeight: 700, color: '#059669' }}
-                >
-                  Native Advertising
-                </Typography>
-                <Stack spacing={2}>
-                  {[
-                    'Targeted to specific business accounts',
-                    'Higher engagement & interactivity',
-                    'Real-time reporting and optimization',
-                    'Greater control over frequency & reach',
-                    'Skippable & interactive ad units',
-                    'Omnichannel integration (CTV + digital)',
-                    'Measurable ROI and attribution',
-                  ].map((benefit, index) => (
-                    <Box
-                      key={index}
-                      sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
-                    >
-                      <Box
-                        sx={{
-                          width: 8,
-                          height: 8,
-                          bgcolor: '#059669',
-                          borderRadius: '50%',
-                        }}
-                      />
-                      <Typography>{benefit}</Typography>
-                    </Box>
-                  ))}
-                </Stack>
-              </Card>
-            </Grid>
-            <Grid item xs={12} md={6}>
-              <Card
-                sx={{
-                  p: 4,
-                  height: '100%',
-                  border: '1px solid #e5e7eb',
-                  boxShadow: '0 4px 20px rgba(107, 114, 128, 0.1)',
-                }}
-              >
-                <Typography
-                  variant="h4"
-                  sx={{ mb: 3, fontWeight: 700, color: '#6b7280' }}
-                >
-                  Traditional Display
-                </Typography>
-                <Stack spacing={2}>
-                  {[
-                    ' Broad, non-specific audience',
-                    'One-way, passive viewership',
-                    ' Limited or delayed measurement',
-                    'Generic message for all viewers',
-                    'Fixed ad spots, no interactivity',
-                    'Uncontrollable ad repetition',
-                    'Limited analytics & ROI visibility',
-                  ].map((limitation, index) => (
-                    <Box
-                      key={index}
-                      sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
-                    >
-                      <Box
-                        sx={{
-                          width: 8,
-                          height: 8,
-                          bgcolor: '#e5e7eb',
-                          borderRadius: '50%',
-                        }}
-                      />
-                      <Typography>{limitation}</Typography>
-                    </Box>
-                  ))}
-                </Stack>
-              </Card>
-            </Grid>
           </Grid>
         </Container>
       </Box>
@@ -733,7 +632,7 @@ const Page = () => {
                             key={idx}
                             label={feature}
                             size="small"
-                            sx={{ bgcolor: 'grey.100' }}
+                            sx={{ bgcolor: chipBg, color: 'text.primary' }}
                           />
                         ))}
                       </Stack>
@@ -760,7 +659,7 @@ const Page = () => {
             textAlign="center"
             fontWeight="bold"
             gutterBottom
-            sx={{ color: '#0D1B2A' }}
+            sx={{ color: faqColor }}
           >
             ABM Connected TVFAQs
           </Typography>
@@ -785,22 +684,22 @@ const Page = () => {
                 <AccordionSummary
                   expandIcon={
                     expanded === index ? (
-                      <RemoveIcon sx={{ color: '#0D1B2A' }} />
+                      <RemoveIcon sx={{ color: faqColor }} />
                     ) : (
-                      <AddIcon sx={{ color: '#0D1B2A' }} />
+                      <AddIcon sx={{ color: faqColor }} />
                     )
                   }
                 >
                   <Typography
                     fontWeight="bold"
                     fontSize="19px"
-                    sx={{ color: '#0D1B2A' }}
+                    sx={{ color: faqColor }}
                   >
                     {faq.question}
                   </Typography>
                 </AccordionSummary>
                 <AccordionDetails>
-                  <Typography sx={{ color: '#333', lineHeight: 1.6 }}>
+                  <Typography sx={{ color: isLight ? '#333' : '#cbd5e1', lineHeight: 1.6 }}>
                     {faq.answer}
                   </Typography>
                 </AccordionDetails>

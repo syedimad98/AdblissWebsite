@@ -24,9 +24,13 @@ import { siteConfig } from '../../config'
 import AutoGraphIcon from '@mui/icons-material/AutoGraph'
 import PsychologyAltIcon from '@mui/icons-material/PsychologyAlt'
 import HandshakeIcon from '@mui/icons-material/Handshake'
+import { useThemeMode } from '../components/ThemeProvider'
 
 
 const DocumentPage: React.FC = () => {
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+
   return (
     <Box>
       {/* Header */}
@@ -706,7 +710,7 @@ const DocumentPage: React.FC = () => {
       {/* Closing Section */}
       <Box
         sx={{
-          backgroundColor: '#f5f5f5',
+          backgroundColor: isLight ? '#f5f5f5' : 'rgba(15, 17, 28, 0.85)', color: 'text.primary', transition: 'background-color 0.4s ease',
           py: 8,
           textAlign: 'center',
         }}

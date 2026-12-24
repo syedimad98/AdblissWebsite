@@ -28,7 +28,7 @@ import Footer from '../components/Footer'
 import Header from '../components/Header'
 import Link from 'next/link'
 import { siteConfig } from '../../config'
-import BrandLogo from '../components/BrandLogo'
+import { useThemeMode } from '../components/ThemeProvider'
 
 // =========color
 
@@ -94,6 +94,12 @@ const Page = () => {
         'Leads undergo a rigorous, 3-step proprietary verification process to guarantee data accuracy and quality. First, each lead is checked against client-defined parameters to confirm alignment with ideal and targeted audience. Next, we verify six key data points on every lead, both programmatically and manually, using LinkedIn and other data sources to ensure accuracy. In the final step, each lead is individually reviewed for approval, giving you the confidence that every lead is fully vetted. This entire process is completed within 45 minutes, ensuring timely delivery while maintaining full GDPR compliance as leads are opted-in to receive relevant communications from partners and clients, so you can engage with them seamlessly and confidently.',
     },
   ]
+
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+  const sectionPrimary = isLight ? '#ffffff' : 'rgba(9, 10, 18, 0.72)'
+  const sectionAlt = isLight ? '#f8fafc' : 'rgba(15, 17, 28, 0.85)'
+  const faqColor = isLight ? '#0D1B2A' : '#f8fafc'
 
   return (
     <Box>
@@ -172,7 +178,7 @@ const Page = () => {
             mt: 1,
             mb: 4,
             mx: { xs: 2, md: 25 },
-            color: '#333',
+            color: isLight ? '#333' : '#cbd5e1',
             fontSize: { xs: '1.5rem', md: '2.8rem' },
             lineHeight: 1.5,
           }}
@@ -180,7 +186,7 @@ const Page = () => {
           Engage All Decision-Makers
         </Typography>
 
-        <Box sx={{ py: 3, bgcolor: 'grey.50' }}>
+        <Box sx={{ py: 3, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
           <Container maxWidth="lg">
             <Grid container spacing={4}>
               {[
@@ -211,9 +217,6 @@ const Page = () => {
           </Container>
         </Box>
       </Box>
-
-      {/* section brand logo  */}
-      <BrandLogo />
 
       {/*==================== Section - 3 */}
 
@@ -409,7 +412,7 @@ const Page = () => {
 
       {/* ==================================== fuel growth section 5 */}
 
-      <Box sx={{ py: 8, backgroundColor: '#fff', pb: 10 }}>
+      <Box sx={{ py: 8, backgroundColor: sectionPrimary, color: 'text.primary', transition: 'background-color 0.4s ease', pb: 10 }}>
         <Container maxWidth="lg">
           <Typography
             variant="h3"
@@ -474,7 +477,7 @@ const Page = () => {
       </Box>
 
       {/* ============================== */}
-      <Box sx={{ py: 12, bgcolor: 'grey.50' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         {' '}
         <Container maxWidth="lg">
           {' '}
@@ -551,7 +554,7 @@ const Page = () => {
 
       {/* ========================== Section - 6 ========================== */}
 
-      <Box sx={{ py: 12, bgcolor: 'grey.50' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: 'center', mb: 8 }}>
             <Typography variant="h3" sx={{ mb: 3, fontWeight: 700 }}>
@@ -682,7 +685,7 @@ const Page = () => {
 
       {/* =================== */}
 
-      <Box sx={{ py: 10, bgcolor: 'grey.50' }}>
+      <Box sx={{ py: 10, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Grid container spacing={6} alignItems="center">
             <Grid item xs={12} md={6}>
@@ -767,7 +770,7 @@ const Page = () => {
             textAlign="center"
             fontWeight="bold"
             gutterBottom
-            sx={{ color: '#0D1B2A', mb: 4 }}
+            sx={{ color: faqColor, mb: 4 }}
           >
             ABM Content Syndication FAQs
           </Typography>
@@ -791,22 +794,22 @@ const Page = () => {
                 <AccordionSummary
                   expandIcon={
                     expanded === index ? (
-                      <RemoveIcon sx={{ color: '#0D1B2A' }} />
+                      <RemoveIcon sx={{ color: faqColor }} />
                     ) : (
-                      <AddIcon sx={{ color: '#0D1B2A' }} />
+                      <AddIcon sx={{ color: faqColor }} />
                     )
                   }
                 >
                   <Typography
                     fontWeight="bold"
                     fontSize="19px"
-                    sx={{ color: '#0D1B2A' }}
+                    sx={{ color: faqColor }}
                   >
                     {faq.question}
                   </Typography>
                 </AccordionSummary>
                 <AccordionDetails>
-                  <Typography sx={{ color: '#333', lineHeight: 1.6 }}>
+                  <Typography sx={{ color: isLight ? '#333' : '#cbd5e1', lineHeight: 1.6 }}>
                     {faq.answer}
                   </Typography>
                 </AccordionDetails>

@@ -29,7 +29,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { motion } from 'framer-motion'
-import BrandLogo from '../components/BrandLogo'
+import { useThemeMode } from '../components/ThemeProvider'
 
 
 const statsData = [
@@ -39,6 +39,13 @@ const statsData = [
 ]
 
 export default function CTVPage() {
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+  const sectionPrimary = isLight ? '#ffffff' : 'rgba(9, 10, 18, 0.72)'
+  const sectionAlt = isLight ? '#f9fafb' : 'rgba(15, 17, 28, 0.85)'
+  const cardBg = isLight ? '#ffffff' : 'rgba(18, 20, 34, 0.88)'
+  const cardBorder = isLight ? '1px solid #e5e7eb' : '1px solid rgba(255, 255, 255, 0.1)'
+
   return (
     <Box>
       <Header />
@@ -55,9 +62,9 @@ export default function CTVPage() {
           <Grid container alignItems="center" spacing={6}>
             <Grid item xs={12} md={6}>
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
+                initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
+                transition={{ duration: 0.3, ease: 'easeOut' }}
               >
                 <Typography variant="overline" sx={{ mb: 2, display: 'inline-block', border: '1px solid #fff', px: 2, py: 0.5, borderRadius: 2 }}>
                   CTV ADVERTISING
@@ -118,7 +125,7 @@ export default function CTVPage() {
       </Box>
 
       {/* Stats Section */}
-      <Box sx={{ py: 10, background: '#f9fafb' }}>
+      <Box sx={{ py: 10, background: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Grid container spacing={4}>
             {statsData.map((stat, idx) => (
@@ -128,8 +135,8 @@ export default function CTVPage() {
                     p: 4,
                     textAlign: 'center',
                     borderRadius: 4,
-                    background: '#fff',
-                    border: '1px solid #e5e7eb',
+                    background: cardBg,
+                    border: cardBorder,
                   }}
                   elevation={0}
                 >
@@ -148,11 +155,10 @@ export default function CTVPage() {
       </Box>
 
       {/* Section-3 */}
-      <BrandLogo />
 
 
       {/* Benefits Section */}
-<Box sx={{ py: 12, background: '#0f1115', color: '#fff' }}>
+<Box sx={{ py: 12, background: isLight ? '#eef0f8' : '#0f1115', color: isLight ? '#0f172a' : '#fff', transition: 'background-color 0.4s ease' }}>
   <Container maxWidth="lg">
     <Typography
       variant="h4"
@@ -216,14 +222,14 @@ export default function CTVPage() {
             <Typography
               variant="h5"
               fontWeight={700}
-              sx={{ color: 'rgba(255,255,255,0.2)', mb: 1 }}
+              sx={{ color: isLight ? 'rgba(15,23,42,0.16)' : 'rgba(255,255,255,0.2)', mb: 1 }}
             >
               {item.num}
             </Typography>
             <Typography variant="h6" fontWeight={600} mb={1}>
               {item.title}
             </Typography>
-            <Typography variant="body2" color="rgba(255,255,255,0.7)">
+            <Typography variant="body2" sx={{ color: isLight ? '#475569' : 'rgba(255,255,255,0.7)' }}>
               {item.desc}
             </Typography>
           </Box>
@@ -235,7 +241,7 @@ export default function CTVPage() {
 
 
       {/* Educational Table: CTV vs Traditional TV */}
-      <Box sx={{ py: 12, background: '#fff' }}>
+      <Box sx={{ py: 12, background: sectionPrimary, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Typography variant="h4" mb={4} fontWeight={700} textAlign="center">
             CTV vs Traditional TV
@@ -346,7 +352,11 @@ export default function CTVPage() {
                   key={idx}
                   label={example}
                   size="small"
-                  sx={{ bgcolor: 'grey.100', fontWeight: 500 }}
+                  sx={{
+                    bgcolor: isLight ? 'grey.100' : 'rgba(255,255,255,0.08)',
+                    color: 'text.primary',
+                    fontWeight: 500,
+                  }}
                 />
               ))}
             </Stack>
@@ -359,7 +369,7 @@ export default function CTVPage() {
 
 
       {/* Campaign Workflow Section */}
-      <Box sx={{ py: 12, background: '#f9fafb' }}>
+      <Box sx={{ py: 12, background: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Typography variant="h4" mb={6} fontWeight={700} textAlign="center">
             How CTV Campaigns Work
@@ -371,7 +381,7 @@ export default function CTVPage() {
               { step: '3. Track & Optimize', desc: 'Analyze engagement and adjust campaigns in real time.' },
             ].map((item, idx) => (
               <Grid item xs={12} md={4} key={idx}>
-                <Paper sx={{ p: 4, borderRadius: 4, background: '#fff', border: '1px solid #e5e7eb' }}>
+                <Paper sx={{ p: 4, borderRadius: 4, background: cardBg, border: cardBorder }}>
                   <Typography variant="h6" fontWeight={600} mb={1}>
                     {item.step}
                   </Typography>
@@ -391,11 +401,11 @@ export default function CTVPage() {
       <Grid item xs={12} md={6}>
         <Box
           sx={{
-            bgcolor: 'white',
+            bgcolor: cardBg,
             borderRadius: 3,
             p: 4,
-            boxShadow: '0 8px 30px rgba(0,0,0,0.12)',
-            border: '1px solid #e5e7eb',
+            boxShadow: isLight ? '0 8px 30px rgba(0,0,0,0.12)' : '0 12px 36px rgba(0,0,0,0.45)',
+            border: cardBorder,
           }}
         >
           <Typography variant="h4" sx={{ mb: 3, fontWeight: 700 }}>
@@ -463,7 +473,7 @@ export default function CTVPage() {
 </Box>
 
 {/* Best Practices */}
-<Box sx={{ py: 12, bgcolor: '#f8fafc' }}>
+<Box sx={{ py: 12, bgcolor: isLight ? '#f8fafc' : 'rgba(11, 13, 24, 0.8)', color: 'text.primary', transition: 'background-color 0.4s ease' }}>
   <Container maxWidth="lg">
     <Box sx={{ textAlign: 'center', mb: 8 }}>
       <Typography variant="h3" sx={{ mb: 3, fontWeight: 800 }}>
@@ -549,7 +559,7 @@ export default function CTVPage() {
 </Box>
 
       {/* FAQ Section */}
-      <Box sx={{ py: 12, background: '#f9fafb' }}>
+      <Box sx={{ py: 12, background: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Typography variant="h4" mb={6} fontWeight={700} textAlign="center">
             Frequently Asked Questions
@@ -572,7 +582,7 @@ export default function CTVPage() {
       </Box>
 
      {/* CTA Section */}
-<Box py={12} sx={{ textAlign: 'center', background: '#e5eaf0' }}>
+<Box py={12} sx={{ textAlign: 'center', background: isLight ? '#e5eaf0' : 'rgba(15, 17, 28, 0.9)', color: 'text.primary', transition: 'background-color 0.4s ease' }}>
   <Typography variant="h4" mb={3} fontWeight={700}>
     Ready to Start Your CTV Journey?
   </Typography>

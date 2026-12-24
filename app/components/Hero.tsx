@@ -63,7 +63,7 @@ export default function Hero() {
             Fusing deterministic AI data, programmatic precision, and cinema-grade creative strategy across CTV, Display, DOOH, Video, Audio, and In-Game ecosystems.
           </KineticParagraph>
 
-          <div className="hero-stagger flex flex-wrap items-center gap-4 mb-14">
+          <div className="hero-stagger flex flex-wrap items-center gap-4">
             <MagneticButton>
               <Link
                 href="/contact"
@@ -88,25 +88,6 @@ export default function Hero() {
                 View Case Studies
               </Link>
             </MagneticButton>
-          </div>
-
-          {/* Telemetry / Proof strip */}
-          <div className="hero-stagger grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 border-t border-white/10">
-            {[
-              { value: '500+', label: 'Enterprise Clients' },
-              { value: '3.2x', label: 'Average ROI Lift' },
-              { value: '95%', label: 'Client Retention' },
-              { value: '24/7', label: 'Programmatic Ops' },
-            ].map((item) => (
-              <div key={item.label}>
-                <div className="font-display text-2xl sm:text-3xl font-bold text-white">
-                  {item.value}
-                </div>
-                <div className="font-mono-tech text-xs text-slate-400 uppercase tracking-wider mt-1">
-                  {item.label}
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </div>

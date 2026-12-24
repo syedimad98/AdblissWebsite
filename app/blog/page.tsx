@@ -14,10 +14,10 @@ import {
 import Image from 'next/image'
 import Header from '../components/Header'
 import ArticleIcon from '@mui/icons-material/Article'
-import BrandLogo from '../components/BrandLogo'
 import Footer from '../components/Footer'
 import Link from 'next/link'
 import { siteConfig } from '../../config'
+import { useThemeMode } from '../components/ThemeProvider'
 
 const articles = [
   {
@@ -129,6 +129,9 @@ const articles = [
 ]
 
 export default function ArticleGrid() {
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+
   return (
     <Box>
       <Header />
@@ -219,10 +222,6 @@ export default function ArticleGrid() {
 </Box>
 
 
-      {/* Brand logo */}
-
-      <BrandLogo />
-
       {/*=========================== section Elevate Your Brand with Digital Marketing */}
 
       <Box sx={{mt:8}}>
@@ -285,7 +284,7 @@ export default function ArticleGrid() {
               <Typography variant="h6" sx={{ minHeight: 60 }}>
                 {art.title}
               </Typography>
-              <Typography variant="caption" sx={{fontSize:13 , color:'#602DD6'}}>{art.subtitle}</Typography>
+              <Typography variant="caption" sx={{fontSize:13 , color: isLight ? '#602DD6' : '#a78bfa'}}>{art.subtitle}</Typography>
             </CardContent>
           </Card>
         </Grid>
@@ -369,7 +368,7 @@ export default function ArticleGrid() {
                         key={idx}
                         label={example}
                         size="small"
-                        sx={{ bgcolor: 'grey.100', fontWeight: 500 }}
+                        sx={{ bgcolor: isLight ? 'grey.100' : 'rgba(255,255,255,0.08)', color: 'text.primary', fontWeight: 500 }}
                       />
                     ))}
                   </Stack>

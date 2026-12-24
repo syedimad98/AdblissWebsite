@@ -23,11 +23,16 @@ import {
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { siteConfig } from '../../config'
-import BrandLogo from '../components/BrandLogo'
+import { useThemeMode } from '../components/ThemeProvider'
 import Link from 'next/link'
 import SmartDisplayIcon from '@mui/icons-material/SmartDisplay'
 
 export default function DOOHPage() {
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+  const sectionAlt = isLight ? 'grey.50' : 'rgba(15, 17, 28, 0.85)'
+  const cardBg = isLight ? '#ffffff' : 'rgba(18, 20, 34, 0.88)'
+
   return (
     <main>
       <Header />
@@ -97,7 +102,7 @@ export default function DOOHPage() {
       </Box>
 
       {/* Stats Section */}
-      <Box sx={{ py: 8, bgcolor: 'grey.50' }}>
+      <Box sx={{ py: 8, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Grid container spacing={4}>
             {[
@@ -127,9 +132,6 @@ export default function DOOHPage() {
           </Grid>
         </Container>
       </Box>
-
-      {/* Section-3 */}
-      <BrandLogo />
 
       {/* Features Section */}
 
@@ -249,7 +251,7 @@ export default function DOOHPage() {
       </Box>
 
       {/* How It Works Section */}
-      <Box sx={{ py: 12, bgcolor: 'grey.50' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: 'center', mb: 8 }}>
             <Typography variant="h3" sx={{ mb: 3, fontWeight: 700 }}>
@@ -383,7 +385,10 @@ export default function DOOHPage() {
                             key={idx}
                             label={feature}
                             size="small"
-                            sx={{ bgcolor: 'grey.100' }}
+                            sx={{
+                              bgcolor: isLight ? 'grey.100' : 'rgba(255,255,255,0.08)',
+                              color: 'text.primary',
+                            }}
                           />
                         ))}
                       </Stack>
@@ -397,7 +402,7 @@ export default function DOOHPage() {
       </Box>
 
       {/* Targeting Options */}
-      <Box sx={{ py: 12, bgcolor: 'grey.50' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Grid container spacing={6} alignItems="center">
             <Grid item xs={12} md={6}>
@@ -531,13 +536,14 @@ export default function DOOHPage() {
       </Box>
 
       {/* Case Study Section */}
-      <Box sx={{ py: 12, bgcolor: 'grey.50' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Grid container spacing={6} alignItems="center">
             <Grid item xs={12} md={6}>
               <Box
                 sx={{
-                  bgcolor: 'white',
+                  bgcolor: cardBg,
+                  border: isLight ? '1px solid rgba(15,23,42,0.08)' : '1px solid rgba(255,255,255,0.1)',
                   borderRadius: 3,
                   p: 4,
                   boxShadow: 2,

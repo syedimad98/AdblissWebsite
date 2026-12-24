@@ -4,11 +4,18 @@ import { Box, Container, Typography, Grid, Paper, Button } from '@mui/material'
 import { motion } from 'framer-motion'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import BrandLogo from '../components/BrandLogo'
+import { useThemeMode } from '../components/ThemeProvider'
 import Link from 'next/link'
 
 
 export default function VideoAdvertisingPage() {
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+  const sectionPrimary = isLight ? '#ffffff' : 'rgba(9, 10, 18, 0.72)'
+  const sectionAlt = isLight ? '#f9f9ff' : 'rgba(15, 17, 28, 0.85)'
+  const cardBg = isLight ? '#ffffff' : 'rgba(18, 20, 34, 0.88)'
+  const cardBorder = isLight ? '1px solid rgba(15, 23, 42, 0.08)' : '1px solid rgba(255, 255, 255, 0.1)'
+
   return (
     <Box display="flex" flexDirection="column" minHeight="100vh" sx={{ overflowX: 'hidden' }}>
       <Header />
@@ -55,9 +62,9 @@ export default function VideoAdvertisingPage() {
         />
         <Container maxWidth="md">
           <motion.div
-            initial={{ opacity: 0, y: 150 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: 'easeOut' }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
           >
             <Typography
               variant="h2"
@@ -104,7 +111,7 @@ export default function VideoAdvertisingPage() {
 
 
 {/* Why Brands Choose In-Game Advertising */}
-<Box py={10} bgcolor="#f9f9ff">
+<Box py={10} sx={{ bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
   <Container maxWidth="lg">
     <Typography
       variant="h4"
@@ -145,8 +152,8 @@ export default function VideoAdvertisingPage() {
       ].map((item, i) => (
         <Grid item xs={12} md={3} key={i}>
           <Paper
-            elevation={3}
-            sx={{ p: 4, borderRadius: 3, textAlign: 'center', height: '100%' }}
+            elevation={isLight ? 3 : 0}
+            sx={{ p: 4, borderRadius: 3, textAlign: 'center', height: '100%', bgcolor: cardBg, border: cardBorder }}
           >
             <Typography variant="h6" fontWeight={700} gutterBottom>
               {item.title}
@@ -161,11 +168,8 @@ export default function VideoAdvertisingPage() {
   </Container>
 </Box>
 
-{/* Section-3 */}
-      <BrandLogo />
-
 {/* Benefits Section */}
-<Box sx={{ py: 12, background: '#0f1115', color: '#fff' }}>
+<Box sx={{ py: 12, background: isLight ? '#eef0f8' : '#0f1115', color: isLight ? '#0f172a' : '#fff', transition: 'background-color 0.4s ease' }}>
   <Container maxWidth="lg">
     <Typography
       variant="h4"
@@ -229,14 +233,14 @@ export default function VideoAdvertisingPage() {
             <Typography
               variant="h5"
               fontWeight={700}
-              sx={{ color: 'rgba(255,255,255,0.2)', mb: 1 }}
+              sx={{ color: isLight ? 'rgba(15,23,42,0.16)' : 'rgba(255,255,255,0.2)', mb: 1 }}
             >
               {item.num}
             </Typography>
             <Typography variant="h6" fontWeight={600} mb={1}>
               {item.title}
             </Typography>
-            <Typography variant="body2" color="rgba(255,255,255,0.7)">
+            <Typography variant="body2" sx={{ color: isLight ? '#475569' : 'rgba(255,255,255,0.7)' }}>
               {item.desc}
             </Typography>
           </Box>
@@ -248,7 +252,7 @@ export default function VideoAdvertisingPage() {
 
 
 {/* New Section: Gaming Industry Stats */}
-<Box py={14} sx={{ background: 'linear-gradient(135deg, #f9f9ff, #f0f4ff)' }}>
+<Box py={14} sx={{ background: isLight ? 'linear-gradient(135deg, #f9f9ff, #f0f4ff)' : 'rgba(11, 13, 24, 0.8)', color: 'text.primary', transition: 'background 0.4s ease' }}>
   <Container maxWidth="lg">
     {/* Section Heading */}
     <Typography
@@ -400,7 +404,7 @@ export default function VideoAdvertisingPage() {
 </Box>
 
 {/* New Section: Global Reach & Scale */}
-<Box py={12} sx={{ backgroundColor: '#ecedee9b' }}>
+<Box py={12} sx={{ backgroundColor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
   <Container maxWidth="lg">
     <Typography
       variant="h3"
@@ -433,7 +437,7 @@ export default function VideoAdvertisingPage() {
       ].map((item, i) => (
         <Grid item xs={12} sm={6} md={3} key={i}>
           <Paper
-            elevation={3}
+            elevation={isLight ? 3 : 0}
             sx={{
               p: 4,
               borderRadius: 3,
@@ -442,13 +446,14 @@ export default function VideoAdvertisingPage() {
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
-              backgroundColor: '#fff',
+              backgroundColor: cardBg,
+              border: cardBorder,
             }}
           >
             <Typography variant="h5" fontWeight={700} mb={1}>
               {item.title}
             </Typography>
-            <Typography variant="body2" color="grey.700">
+            <Typography variant="body2" color="text.secondary">
               {item.desc}
             </Typography>
           </Paper>
@@ -567,99 +572,6 @@ export default function VideoAdvertisingPage() {
     </Grid>
   </Container>
 </Box>
-
-{/* Global Offices / Locations Section */}
-      <Box py={12} sx={{ backgroundColor: '#f5f5f5', color: '#333' }}>
-        <Container maxWidth="lg">
-          {/* AdBliss label */}
-          <Typography
-            variant="subtitle1"
-            fontWeight={700}
-            align="center"
-            gutterBottom
-            sx={{ color: '#172c36', mb: 1, fontSize: 50 }}
-          >
-            AdBliss
-          </Typography>
-
-          {/* Main heading */}
-          <Typography
-            variant="h3"
-            fontWeight={800}
-            align="center"
-            gutterBottom
-            sx={{ mb: 6 }}
-          >
-            Global impact, local touch.
-          </Typography>
-
-          <Grid container spacing={4}>
-            {[
-              {
-                city: 'Vilnius',
-                address: 'Lvivo g. 25 09320 Vilnius\nLithuania',
-              },
-              {
-                city: 'Jakarta',
-                address:
-                  'Revenue Tower, 19f. District 8, Jl. Jendral Su Senayan, Kebayoran Baru Kota Adm.\nIndonesia',
-              },
-              {
-                city: 'Athens',
-                address: 'Leof. Amarousiou 5, 141 23, Likovrisi, Greece',
-              },
-              {
-                city: 'Tokyo',
-                address:
-                  'Chiyoda City, Kanda Nishikicho, 2 Chome-2-1, Kanda Square, 11F Japan',
-              },
-              {
-                city: 'Dhaka',
-                address:
-                  'Suvastu Muskan Tower (Level 17), 56 Gulshan Ave, Dhaka',
-              },
-              {
-                city: 'Lagos',
-                address:
-                  '3b Engineer George Enenmoh Crescent Lekki Phase 1 Lagos Nigeria',
-              },
-              {
-                city: 'Nairobi',
-                address: '9th Floor, WOJO at Mercure, Longonot Road, Nairobi',
-              },
-              {
-                city: 'Istanbul',
-                address:
-                  'Vişnezade Mah Süleyman Seba Caddesi No 79 İç Kapı No: 1 Beşiktaş Turkey',
-              },
-            ].map((office, i) => (
-              <Grid item xs={12} sm={6} md={3} key={i}>
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-                  <Typography
-                    variant="h6"
-                    fontWeight={700}
-                    sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
-                  >
-                    <Box
-                      component="span"
-                      sx={{ color: '#8a2be2', display: 'inline-block' }}
-                    >
-                      📍
-                    </Box>
-                    {office.city}
-                  </Typography>
-                  <Typography
-                    variant="body2"
-                    sx={{ whiteSpace: 'pre-line', color: '#555' }}
-                  >
-                    {office.address}
-                  </Typography>
-                </Box>
-              </Grid>
-            ))}
-          </Grid>
-        </Container>
-      </Box>
 
       <Footer />
     </Box>

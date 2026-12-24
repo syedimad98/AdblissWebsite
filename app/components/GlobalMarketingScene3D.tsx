@@ -5,6 +5,7 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Line, Sparkles } from '@react-three/drei'
 import * as THREE from 'three'
 import { usePrefersReducedMotion } from './MotionPrimitives'
+import { useThemeMode } from './ThemeProvider'
 
 function BrandGrowthCore({ isMobile }: { isMobile: boolean }) {
   const groupRef = useRef<THREE.Group>(null)
@@ -28,8 +29,8 @@ function BrandGrowthCore({ isMobile }: { isMobile: boolean }) {
           color="#32106B"
           metalness={0.88}
           roughness={0.14}
-          transmission={0.42}
-          thickness={0.9}
+          transparent
+          opacity={0.85}
           emissive="#32106B"
           emissiveIntensity={0.45}
         />
@@ -159,9 +160,8 @@ function MediaFramesAndGrowthGraph() {
               color="#FF91D5"
               metalness={0.25}
               roughness={0.12}
-              transmission={0.78}
               transparent
-              opacity={0.24}
+              opacity={0.22}
               side={THREE.DoubleSide}
             />
           </mesh>
@@ -189,6 +189,8 @@ function MediaFramesAndGrowthGraph() {
 
 export default function GlobalMarketingScene3D() {
   const reduced = usePrefersReducedMotion()
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
   const [webglOk, setWebglOk] = useState(true)
   const [isMobile, setIsMobile] = useState(false)
 
@@ -207,15 +209,16 @@ export default function GlobalMarketingScene3D() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 w-full h-full pointer-events-none z-0 overflow-hidden"
-      style={{ backgroundColor: '#090510' }}
+      className="fixed inset-0 w-full h-full pointer-events-none z-0 overflow-hidden transition-colors duration-500"
+      style={{ backgroundColor: isLight ? '#f4f5fb' : '#090510' }}
     >
       {reduced || !webglOk ? (
         <div
           className="absolute inset-0"
           style={{
-            background:
-              'radial-gradient(circle at 72% 35%, rgba(139, 43, 255, 0.22), transparent 50%), radial-gradient(circle at 25% 75%, rgba(240, 47, 175, 0.14), transparent 48%)',
+            background: isLight
+              ? 'radial-gradient(circle at 72% 35%, rgba(124, 58, 237, 0.12), transparent 50%), radial-gradient(circle at 25% 75%, rgba(6, 182, 212, 0.1), transparent 48%)'
+              : 'radial-gradient(circle at 72% 35%, rgba(139, 43, 255, 0.22), transparent 50%), radial-gradient(circle at 25% 75%, rgba(240, 47, 175, 0.14), transparent 48%)',
           }}
         />
       ) : (
@@ -248,12 +251,13 @@ export default function GlobalMarketingScene3D() {
         </Canvas>
       )}
 
-      {/* Dark purple-black readability overlay keeping center-left crisp for text */}
+      {/* Readability overlay keeping center-left crisp for text */}
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none transition-all duration-500"
         style={{
-          background:
-            'radial-gradient(circle at 30% 45%, rgba(9, 5, 16, 0.72) 0%, rgba(9, 5, 16, 0.45) 55%, rgba(9, 5, 16, 0.78) 100%)',
+          background: isLight
+            ? 'radial-gradient(circle at 30% 45%, rgba(244, 245, 251, 0.78) 0%, rgba(244, 245, 251, 0.5) 55%, rgba(244, 245, 251, 0.82) 100%)'
+            : 'radial-gradient(circle at 30% 45%, rgba(9, 5, 16, 0.72) 0%, rgba(9, 5, 16, 0.45) 55%, rgba(9, 5, 16, 0.78) 100%)',
         }}
       />
     </div>

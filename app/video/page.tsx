@@ -4,11 +4,22 @@ import { Box, Container, Typography, Grid, Paper, Button } from '@mui/material'
 import { motion } from 'framer-motion'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import BrandLogo from '../components/BrandLogo'
+import { useThemeMode } from '../components/ThemeProvider'
 import Link from 'next/link'
 
 
 export default function VideoAdvertisingPage() {
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+  const sectionPrimary = isLight ? '#ffffff' : 'rgba(9, 10, 18, 0.72)'
+  const sectionAlt = isLight ? '#f4f5fb' : 'rgba(15, 17, 28, 0.85)'
+  const cardBg = isLight ? '#ffffff' : 'rgba(18, 20, 34, 0.85)'
+  const cardBorder = isLight
+    ? '1px solid rgba(15, 23, 42, 0.08)'
+    : '1px solid rgba(255, 255, 255, 0.1)'
+  const mockupBg = isLight ? '#fafafa' : '#121422'
+  const placeholderBg = isLight ? '#eaeaea' : 'rgba(255, 255, 255, 0.08)'
+
   return (
     <Box display="flex" flexDirection="column" minHeight="100vh">
       <Header />
@@ -55,9 +66,9 @@ export default function VideoAdvertisingPage() {
         />
         <Container maxWidth="md">
           <motion.div
-            initial={{ opacity: 0, y: 150 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: 'easeOut' }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
           >
             <Typography
               variant="h2"
@@ -103,7 +114,7 @@ export default function VideoAdvertisingPage() {
       </Box>
 
       {/* Why Brands Choose Video Advertising */}
-      <Box py={10} bgcolor="#f9f9ff">
+      <Box py={10} sx={{ bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Typography
             variant="h4"
@@ -132,8 +143,15 @@ export default function VideoAdvertisingPage() {
             ].map((item, i) => (
               <Grid item xs={12} md={3} key={i}>
                 <Paper
-                  elevation={3}
-                  sx={{ p: 4, borderRadius: 3, textAlign: 'center', height: '100%' }}
+                  elevation={isLight ? 3 : 0}
+                  sx={{
+                    p: 4,
+                    borderRadius: 3,
+                    textAlign: 'center',
+                    height: '100%',
+                    bgcolor: cardBg,
+                    border: cardBorder,
+                  }}
                 >
                   <Typography variant="h6" fontWeight={700} gutterBottom>
                     {item.title}
@@ -149,9 +167,8 @@ export default function VideoAdvertisingPage() {
       </Box>
 
     {/* Section-3 */}
-        <BrandLogo />
 {/* Video Stats Section */}
-<Box sx={{ py: 12, background: '#fff' }}>
+<Box sx={{ py: 12, background: sectionPrimary, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
   <Container maxWidth="lg">
     <Typography
       variant="h4"
@@ -205,7 +222,14 @@ export default function VideoAdvertisingPage() {
 </Box>
 
 {/* Benefits Section */}
-<Box sx={{ py: 12, background: '#0f1115', color: '#fff' }}>
+<Box
+  sx={{
+    py: 12,
+    background: isLight ? '#eef0f8' : '#0f1115',
+    color: isLight ? '#0f172a' : '#fff',
+    transition: 'background-color 0.4s ease, color 0.4s ease',
+  }}
+>
   <Container maxWidth="lg">
     <Typography
       variant="h4"
@@ -269,14 +293,20 @@ export default function VideoAdvertisingPage() {
             <Typography
               variant="h5"
               fontWeight={700}
-              sx={{ color: 'rgba(255,255,255,0.2)', mb: 1 }}
+              sx={{
+                color: isLight ? 'rgba(15, 23, 42, 0.16)' : 'rgba(255,255,255,0.2)',
+                mb: 1,
+              }}
             >
               {item.num}
             </Typography>
             <Typography variant="h6" fontWeight={600} mb={1}>
               {item.title}
             </Typography>
-            <Typography variant="body2" color="rgba(255,255,255,0.7)">
+            <Typography
+              variant="body2"
+              sx={{ color: isLight ? '#475569' : 'rgba(255,255,255,0.7)' }}
+            >
               {item.desc}
             </Typography>
           </Box>
@@ -287,7 +317,7 @@ export default function VideoAdvertisingPage() {
 </Box>
 
 {/* VAST Section */}
-<Box sx={{ py: 12, background: '#fff' }}>
+<Box sx={{ py: 12, background: sectionPrimary, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
   <Container maxWidth="lg">
     <Grid container spacing={6} alignItems="center">
       {/* Left Content */}
@@ -342,9 +372,9 @@ export default function VideoAdvertisingPage() {
           sx={{
             borderRadius: 3,
             overflow: 'hidden',
-            boxShadow: '0 8px 30px rgba(0,0,0,0.08)',
-            border: '1px solid #eee',
-            background: '#fafafa',
+            boxShadow: isLight ? '0 8px 30px rgba(0,0,0,0.08)' : '0 12px 36px rgba(0,0,0,0.45)',
+            border: cardBorder,
+            background: mockupBg,
             p: 2,
           }}
         >
@@ -432,7 +462,7 @@ export default function VideoAdvertisingPage() {
 
 
 {/* In-Banner Video Section */}
-<Box sx={{ py: 12, background: '#fff' }}>
+<Box sx={{ py: 12, background: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
   <Container maxWidth="lg">
     <Grid container spacing={6} alignItems="center">
       {/* Left Visual (Browser Mockup with Image Banner) */}
@@ -441,9 +471,9 @@ export default function VideoAdvertisingPage() {
           sx={{
             borderRadius: 3,
             overflow: 'hidden',
-            boxShadow: '0 8px 30px rgba(0,0,0,0.06)',
-            border: '1px solid #eee',
-            background: '#fafafa',
+            boxShadow: isLight ? '0 8px 30px rgba(0,0,0,0.06)' : '0 12px 36px rgba(0,0,0,0.45)',
+            border: cardBorder,
+            background: mockupBg,
             p: 2,
           }}
         >
@@ -471,10 +501,10 @@ export default function VideoAdvertisingPage() {
           {/* Page content placeholders */}
           <Grid container spacing={2}>
             <Grid item xs={6}>
-              <Box sx={{ height: 120, borderRadius: 1, bgcolor: '#eaeaea' }} />
+              <Box sx={{ height: 120, borderRadius: 1, bgcolor: placeholderBg }} />
             </Grid>
             <Grid item xs={6}>
-              <Box sx={{ height: 120, borderRadius: 1, bgcolor: '#eaeaea' }} />
+              <Box sx={{ height: 120, borderRadius: 1, bgcolor: placeholderBg }} />
             </Grid>
           </Grid>
         </Box>
@@ -531,7 +561,7 @@ export default function VideoAdvertisingPage() {
 
 
 {/* Rich Media Video Ads Section */}
-<Box sx={{ py: 12, backgroundColor: '#fff' }}>
+<Box sx={{ py: 12, backgroundColor: sectionPrimary, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
   <Container maxWidth="lg">
     <Grid container spacing={8} alignItems="center">
       
@@ -588,10 +618,10 @@ export default function VideoAdvertisingPage() {
           sx={{
             borderRadius: 3,
             overflow: 'hidden',
-            boxShadow: '0 8px 30px rgba(0,0,0,0.08)',
-            border: '1px solid #eee',
+            boxShadow: isLight ? '0 8px 30px rgba(0,0,0,0.08)' : '0 12px 36px rgba(0,0,0,0.45)',
+            border: cardBorder,
             p: 2,
-            background: '#fafafa',
+            background: mockupBg,
           }}
         >
           {/* Browser top bar */}
@@ -610,7 +640,7 @@ export default function VideoAdvertisingPage() {
             }}
           >
             {/* Left content placeholder */}
-            <Box sx={{ height: 200, borderRadius: 2, bgcolor: '#f2f2f2' }} />
+            <Box sx={{ height: 200, borderRadius: 2, bgcolor: placeholderBg }} />
 
             {/* Video Ad Slot with Branded Can */}
             <Box
@@ -643,7 +673,7 @@ export default function VideoAdvertisingPage() {
 </Box>
 
 {/* Floating Video Ads Section */}
-<Box sx={{ py: 12, backgroundColor: '#fff' }}>
+<Box sx={{ py: 12, backgroundColor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
   <Container maxWidth="lg">
     <Grid container spacing={8} alignItems="center">
       
@@ -653,10 +683,10 @@ export default function VideoAdvertisingPage() {
           sx={{
             borderRadius: 3,
             overflow: 'hidden',
-            boxShadow: '0 8px 30px rgba(0,0,0,0.08)',
-            border: '1px solid #eee',
+            boxShadow: isLight ? '0 8px 30px rgba(0,0,0,0.08)' : '0 12px 36px rgba(0,0,0,0.45)',
+            border: cardBorder,
             p: 2,
-            background: '#fafafa',
+            background: mockupBg,
           }}
         >
           {/* Browser top bar */}
@@ -671,7 +701,7 @@ export default function VideoAdvertisingPage() {
             sx={{
               position: 'relative',
               height: 220,
-              bgcolor: '#f2f2f2',
+              bgcolor: placeholderBg,
               borderRadius: 2,
             }}
           >
@@ -779,101 +809,6 @@ export default function VideoAdvertisingPage() {
     </Grid>
   </Container>
 </Box>
-
-
-
-{/* Global Offices / Locations Section */}
-      <Box py={12} sx={{ backgroundColor: '#f5f5f5', color: '#333' }}>
-        <Container maxWidth="lg">
-          {/* AdBliss label */}
-          <Typography
-            variant="subtitle1"
-            fontWeight={700}
-            align="center"
-            gutterBottom
-            sx={{ color: '#172c36', mb: 1, fontSize: 50 }}
-          >
-            AdBliss
-          </Typography>
-
-          {/* Main heading */}
-          <Typography
-            variant="h3"
-            fontWeight={800}
-            align="center"
-            gutterBottom
-            sx={{ mb: 6 }}
-          >
-            Global impact, local touch.
-          </Typography>
-
-          <Grid container spacing={4}>
-            {[
-              {
-                city: 'Vilnius',
-                address: 'Lvivo g. 25 09320 Vilnius\nLithuania',
-              },
-              {
-                city: 'Jakarta',
-                address:
-                  'Revenue Tower, 19f. District 8, Jl. Jendral Su Senayan, Kebayoran Baru Kota Adm.\nIndonesia',
-              },
-              {
-                city: 'Athens',
-                address: 'Leof. Amarousiou 5, 141 23, Likovrisi, Greece',
-              },
-              {
-                city: 'Tokyo',
-                address:
-                  'Chiyoda City, Kanda Nishikicho, 2 Chome-2-1, Kanda Square, 11F Japan',
-              },
-              {
-                city: 'Dhaka',
-                address:
-                  'Suvastu Muskan Tower (Level 17), 56 Gulshan Ave, Dhaka',
-              },
-              {
-                city: 'Lagos',
-                address:
-                  '3b Engineer George Enenmoh Crescent Lekki Phase 1 Lagos Nigeria',
-              },
-              {
-                city: 'Nairobi',
-                address: '9th Floor, WOJO at Mercure, Longonot Road, Nairobi',
-              },
-              {
-                city: 'Istanbul',
-                address:
-                  'Vişnezade Mah Süleyman Seba Caddesi No 79 İç Kapı No: 1 Beşiktaş Turkey',
-              },
-            ].map((office, i) => (
-              <Grid item xs={12} sm={6} md={3} key={i}>
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-                  <Typography
-                    variant="h6"
-                    fontWeight={700}
-                    sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
-                  >
-                    <Box
-                      component="span"
-                      sx={{ color: '#8a2be2', display: 'inline-block' }}
-                    >
-                      📍
-                    </Box>
-                    {office.city}
-                  </Typography>
-                  <Typography
-                    variant="body2"
-                    sx={{ whiteSpace: 'pre-line', color: '#555' }}
-                  >
-                    {office.address}
-                  </Typography>
-                </Box>
-              </Grid>
-            ))}
-          </Grid>
-        </Container>
-      </Box>
 
       <Footer />
     </Box>

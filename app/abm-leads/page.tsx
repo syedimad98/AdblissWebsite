@@ -24,12 +24,12 @@ import {
   HourglassEmpty,
   VerifiedUser,
 } from '@mui/icons-material'
-import BrandLogo from '../components/BrandLogo'
 import PersonAddOutlinedIcon from '@mui/icons-material/PersonAddOutlined'
 import Link from 'next/link'
 import { siteConfig } from '../../config'
 import { FaChevronRight } from 'react-icons/fa6'
 import React from 'react'
+import { useThemeMode } from '../components/ThemeProvider'
 import Header from '../components/Header'
 import StarIcon from '@mui/icons-material/Star'
 import PersonIcon from '@mui/icons-material/Person'
@@ -149,6 +149,12 @@ const Page = () => {
 
   //======
 
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+  const sectionAlt = isLight ? '#f8fafc' : 'rgba(15, 17, 28, 0.85)'
+  const chipBg = isLight ? 'grey.100' : 'rgba(255, 255, 255, 0.08)'
+  const faqColor = isLight ? '#0D1B2A' : '#f8fafc'
+
   return (
     <Box>
       <Header />
@@ -226,7 +232,7 @@ const Page = () => {
             mt: 1,
             mb: 4,
             mx: { xs: 2, md: 25 },
-            color: '#333',
+            color: isLight ? '#333' : '#cbd5e1',
             fontSize: { xs: '1.5rem', md: '2.8rem' },
             lineHeight: 1.5,
           }}
@@ -234,7 +240,7 @@ const Page = () => {
           Engage All Decision-Makers
         </Typography>
 
-        <Box sx={{ py: 3, bgcolor: 'grey.50' }}>
+        <Box sx={{ py: 3, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
           <Container maxWidth="lg">
             <Grid container spacing={4}>
               {[
@@ -265,10 +271,6 @@ const Page = () => {
           </Container>
         </Box>
       </Box>
-
-      {/* ==============BrandLogo */}
-
-      <BrandLogo />
 
       {/* section       What are ABM Leads? */}
 
@@ -464,7 +466,7 @@ const Page = () => {
 
       {/* ======= */}
 
-      <Box sx={{ py: 12, bgcolor: 'grey.50' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: 'center', mb: 8 }}>
             <Typography variant="h3" sx={{ mb: 3, fontWeight: 700 }}>
@@ -637,12 +639,12 @@ const Page = () => {
 
       {/* section   What We Do  */}
 
-      <Box sx={{ bgcolor: '#f5f6fa', py: 8, pb: 10 }}>
+      <Box sx={{ bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease', py: 8, pb: 10 }}>
         <Container maxWidth="lg">
           <Typography
             variant="h3"
             fontWeight="bold"
-            color="#0a174e"
+            color={isLight ? '#0a174e' : '#f8fafc'}
             align="center"
             mb={2}
           >
@@ -810,7 +812,7 @@ const Page = () => {
                         key={idx}
                         label={example}
                         size="small"
-                        sx={{ bgcolor: 'grey.100', fontWeight: 500 }}
+                        sx={{ bgcolor: chipBg, color: 'text.primary', fontWeight: 500 }}
                       />
                     ))}
                   </Stack>
@@ -834,7 +836,7 @@ const Page = () => {
             textAlign="center"
             fontWeight="bold"
             gutterBottom
-            sx={{ color: '#0D1B2A' }}
+            sx={{ color: faqColor }}
           >
             FAQs
           </Typography>
@@ -858,27 +860,27 @@ const Page = () => {
                 <AccordionSummary
                   expandIcon={
                     expanded === index ? (
-                      <RemoveIcon sx={{ color: '#0D1B2A' }} />
+                      <RemoveIcon sx={{ color: faqColor }} />
                     ) : (
-                      <AddIcon sx={{ color: '#0D1B2A' }} />
+                      <AddIcon sx={{ color: faqColor }} />
                     )
                   }
                 >
                   <Typography
                     fontWeight="bold"
                     fontSize="19px"
-                    sx={{ color: '#0D1B2A' }}
+                    sx={{ color: faqColor }}
                   >
                     {faq.question}
                   </Typography>
                 </AccordionSummary>
                 <AccordionDetails>
                   {typeof faq.answer === 'string' ? (
-                    <Typography sx={{ color: '#333', lineHeight: 1.6 }}>
+                    <Typography sx={{ color: isLight ? '#333' : '#cbd5e1', lineHeight: 1.6 }}>
                       {faq.answer}
                     </Typography>
                   ) : (
-                    <Box sx={{ color: '#333', lineHeight: 1.6 }}>
+                    <Box sx={{ color: isLight ? '#333' : '#cbd5e1', lineHeight: 1.6 }}>
                       {faq.answer}
                     </Box>
                   )}

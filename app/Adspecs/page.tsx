@@ -1,4 +1,5 @@
 // @ts-nocheck
+'use client'
 import {
   Box,
   Typography,
@@ -22,8 +23,20 @@ import YouTubeIcon from '@mui/icons-material/YouTube'
 import SpeedIcon from '@mui/icons-material/Speed'
 import StorageIcon from '@mui/icons-material/Storage'
 import Footer from '../components/Footer'
+import { useThemeMode } from '../components/ThemeProvider'
 
 export default function ADSpecs() {
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+  const sectionAlt = isLight ? '#f8fafc' : 'rgba(15, 17, 28, 0.85)'
+  const cardBg = isLight ? '#f9fbff' : 'rgba(18, 20, 34, 0.88)'
+  const headingDark = isLight ? '#0b2559' : '#f8fafc'
+  const headingBlack = isLight ? '#111' : '#f8fafc'
+  const mutedText = isLight ? '#5a6473' : '#94a3b8'
+  const bodyText = isLight ? '#333' : '#cbd5e1'
+  const subText = isLight ? '#555' : '#94a3b8'
+  const subtleText = isLight ? '#666' : '#94a3b8'
+
   return (
     <div>
       <Header />
@@ -47,7 +60,7 @@ export default function ADSpecs() {
           </Container>
         </Box>
         {/* ============================== section 1 */}
-        <Box sx={{ py: 12, bgcolor: '#f8fafc' }}>
+        <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
           <Container maxWidth="lg">
             <Box sx={{ textAlign: 'center', mb: 8 }}>
               <Typography variant="h3" sx={{ mb: 2, fontWeight: 800 }}>
@@ -133,7 +146,7 @@ export default function ADSpecs() {
                 variant="h3"
                 sx={{
                   fontWeight: 700,
-                  color: '#0b2559',
+                  color: headingDark,
                   mb: 2,
                 }}
               >
@@ -142,7 +155,7 @@ export default function ADSpecs() {
               <Typography
                 variant="h6"
                 sx={{
-                  color: '#5a6473',
+                  color: mutedText,
                   maxWidth: '800px',
                   mx: 'auto',
                   lineHeight: 1.7,
@@ -165,7 +178,7 @@ export default function ADSpecs() {
                   sx={{
                     p: 4,
                     borderRadius: '20px',
-                    backgroundColor: '#f9fbff',
+                    backgroundColor: cardBg, border: isLight ? 'none' : '1px solid rgba(255,255,255,0.1)',
                     borderTop: '5px solid #f59e0b',
                     height: '100%',
                     transition: 'all 0.3s ease',
@@ -184,7 +197,7 @@ export default function ADSpecs() {
                   <Divider sx={{ mb: 2 }} />
                   <Typography
                     variant="body1"
-                    sx={{ lineHeight: 1.9, color: '#333' }}
+                    sx={{ lineHeight: 1.9, color: bodyText }}
                   >
                     • Raw Video File: <b>.mp4, .mov, .flv</b> <br />• Size:{' '}
                     <b>10 – 30 MB</b> | Duration: <b>10–30 sec</b> <br />•
@@ -202,7 +215,7 @@ export default function ADSpecs() {
                   sx={{
                     p: 4,
                     borderRadius: '20px',
-                    backgroundColor: '#f9fbff',
+                    backgroundColor: cardBg, border: isLight ? 'none' : '1px solid rgba(255,255,255,0.1)',
                     borderTop: '5px solid #0b6fb3',
                     height: '100%',
                     transition: 'all 0.3s ease',
@@ -221,7 +234,7 @@ export default function ADSpecs() {
                   <Divider sx={{ mb: 2 }} />
                   <Typography
                     variant="body1"
-                    sx={{ lineHeight: 1.9, color: '#333' }}
+                    sx={{ lineHeight: 1.9, color: bodyText }}
                   >
                     • Ad Type: <b>CTV Video (MP4)</b> <br />• Max File Size:{' '}
                     <b>300 MB</b> <br />• Dimensions:{' '}
@@ -239,7 +252,7 @@ export default function ADSpecs() {
                   sx={{
                     p: 4,
                     borderRadius: '20px',
-                    backgroundColor: '#f9fbff',
+                    backgroundColor: cardBg, border: isLight ? 'none' : '1px solid rgba(255,255,255,0.1)',
                     borderTop: '5px solid #d32f2f',
                     height: '100%',
                     transition: 'all 0.3s ease',
@@ -260,7 +273,7 @@ export default function ADSpecs() {
                   <Divider sx={{ mb: 2 }} />
                   <Typography
                     variant="body1"
-                    sx={{ lineHeight: 1.9, color: '#333' }}
+                    sx={{ lineHeight: 1.9, color: bodyText }}
                   >
                     • Video Length: <b>Up to 20 seconds</b> <br />• Includes{' '}
                     <b>Click Tracker or Landing Page URL</b> <br />• Headline:{' '}
@@ -278,7 +291,7 @@ export default function ADSpecs() {
               <Typography
                 variant="body1"
                 sx={{
-                  color: '#5a6473',
+                  color: mutedText,
                   maxWidth: '850px',
                   mx: 'auto',
                   lineHeight: 1.8,
@@ -378,7 +391,7 @@ export default function ADSpecs() {
               variant="h3"
               sx={{
                 fontWeight: 700,
-                color: '#111',
+                color: headingBlack,
                 mb: 2,
               }}
             >
@@ -387,7 +400,7 @@ export default function ADSpecs() {
             <Typography
               variant="h6"
               sx={{
-                color: '#666',
+                color: subtleText,
                 maxWidth: '800px',
                 mx: 'auto',
               }}
@@ -508,7 +521,7 @@ export default function ADSpecs() {
             <Typography
               variant="body1"
               sx={{
-                color: '#555',
+                color: subText,
                 maxWidth: '800px',
                 mx: 'auto',
                 lineHeight: 1.8,
@@ -525,7 +538,7 @@ export default function ADSpecs() {
       </Box>
 
       {/*======================================== section CTV Ad Specifications */}
-      <Box sx={{ py: { xs: 6, md: 12 }, bgcolor: '#f8fafc' }}>
+      <Box sx={{ py: { xs: 6, md: 12 }, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         {/* Chip Header */}
         <Box textAlign="center" mb={2}>
           <Chip
@@ -547,14 +560,14 @@ export default function ADSpecs() {
             <TvIcon sx={{ fontSize: 50, color: '#1976d2', mb: 2 }} />
             <Typography
               variant="h3"
-              sx={{ fontWeight: 700, color: '#111', mb: 2 }}
+              sx={{ fontWeight: 700, color: headingBlack, mb: 2 }}
             >
               Connected TV (CTV) Ad Specifications
             </Typography>
             <Typography
               variant="h6"
               sx={{
-                color: '#666',
+                color: subtleText,
                 maxWidth: '800px',
                 mx: 'auto',
                 lineHeight: 1.8,
@@ -655,7 +668,7 @@ export default function ADSpecs() {
             <Typography
               variant="body1"
               sx={{
-                color: '#555',
+                color: subText,
                 maxWidth: '800px',
                 mx: 'auto',
                 lineHeight: 1.8,
@@ -691,14 +704,14 @@ export default function ADSpecs() {
             <YouTubeIcon sx={{ fontSize: 50, color: '#FF0000', mb: 2 }} />
             <Typography
               variant="h3"
-              sx={{ fontWeight: 700, color: '#111', mb: 2 }}
+              sx={{ fontWeight: 700, color: headingBlack, mb: 2 }}
             >
               YouTube Video Ad Specifications
             </Typography>
             <Typography
               variant="h6"
               sx={{
-                color: '#666',
+                color: subtleText,
                 maxWidth: '800px',
                 mx: 'auto',
                 lineHeight: 1.8,
@@ -718,7 +731,7 @@ export default function ADSpecs() {
                 title: 'Video Format',
                 content:
                   '• Supported formats: MP4, MOV, AVI. H.264 encoding with AAC audio recommended.',
-                bg: '#fff0f0',
+                bg: isLight ? '#fff0f0' : 'rgba(255, 0, 0, 0.12)',
               },
               {
                 icon: <StorageIcon sx={{ fontSize: 28, color: '#fff' }} />,
@@ -726,7 +739,7 @@ export default function ADSpecs() {
                 title: 'File Size',
                 content:
                   '• Max size: 256 MB. Optimize files to prevent buffering across all devices.',
-                bg: '#fff7e6',
+                bg: isLight ? '#fff7e6' : 'rgba(245, 158, 11, 0.12)',
               },
               {
                 icon: <SpeedIcon sx={{ fontSize: 28, color: '#fff' }} />,
@@ -734,7 +747,7 @@ export default function ADSpecs() {
                 title: 'Resolution & Frame Rate',
                 content:
                   '• Recommended: 1920×1080 (Full HD) or 1280×720 (HD), 24–60 fps, bitrate 8–20 Mbps.',
-                bg: '#e6fff4',
+                bg: isLight ? '#e6fff4' : 'rgba(5, 150, 105, 0.12)',
               },
               {
                 icon: <LinkIcon sx={{ fontSize: 28, color: '#fff' }} />,
@@ -742,18 +755,19 @@ export default function ADSpecs() {
                 title: 'Tracking & CTA',
                 content:
                   '• Include clickable CTA overlays or end screens. Use UTM tags for tracking.',
-                bg: '#e0e7ff',
+                bg: isLight ? '#e0e7ff' : 'rgba(25, 118, 210, 0.12)',
               },
             ].map((item, index) => (
               <Grid item xs={12} md={6} key={index}>
                 <Paper
-                  elevation={3}
+                  elevation={isLight ? 3 : 0}
                   sx={{
                     display: 'flex',
                     flexDirection: 'column',
                     borderRadius: '20px',
                     overflow: 'hidden',
                     bgcolor: item.bg,
+                    border: isLight ? 'none' : '1px solid rgba(255,255,255,0.1)',
                     transition: 'transform 0.3s, box-shadow 0.3s',
                     '&:hover': {
                       transform: 'translateY(-8px)',
@@ -807,7 +821,7 @@ export default function ADSpecs() {
             <Typography
               variant="body1"
               sx={{
-                color: '#555',
+                color: subText,
                 maxWidth: '800px',
                 mx: 'auto',
                 lineHeight: 1.8,

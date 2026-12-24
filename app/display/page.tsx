@@ -17,9 +17,19 @@ import ShowChartIcon from '@mui/icons-material/ShowChart'
 import PeopleIcon from '@mui/icons-material/People'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import InsightsIcon from '@mui/icons-material/Insights'
-import BrandLogo from '../components/BrandLogo'
+import { useThemeMode } from '../components/ThemeProvider'
 
 export default function DisplayAdvertising() {
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+  const sectionPrimary = isLight ? '#ffffff' : 'rgba(9, 10, 18, 0.72)'
+  const sectionAlt = isLight ? '#f5f5f5' : 'rgba(15, 17, 28, 0.85)'
+  const sectionSubtle = isLight ? '#f0f4f8' : 'rgba(11, 13, 24, 0.8)'
+  const cardBg = isLight ? '#ffffff' : 'rgba(18, 20, 34, 0.88)'
+  const cardBorder = isLight
+    ? '1px solid rgba(15, 23, 42, 0.08)'
+    : '1px solid rgba(255, 255, 255, 0.1)'
+
   return (
     <>
       {/* Site Header */}
@@ -72,9 +82,9 @@ export default function DisplayAdvertising() {
         {/* Animated Hero Content */}
         <Container maxWidth="md">
           <motion.div
-            initial={{ opacity: 0, y: 150 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: 'easeOut' }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
           >
             <Typography
               variant="h2"
@@ -176,7 +186,6 @@ export default function DisplayAdvertising() {
       </Box>
 
     {/* Section-3 */}
-      <BrandLogo />
       
       {/* New Section: Visual Insights / Case Study Full Width */}
       <Box py={12} sx={{ position: 'relative', width: '100%' }}>
@@ -257,7 +266,7 @@ export default function DisplayAdvertising() {
       </Box>
 
       {/* New Section: Real Results, Real Impact */}
-      <Box py={12} sx={{ backgroundColor: '#f5f5f5' }}>
+      <Box py={12} sx={{ backgroundColor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Typography
             variant="h4"
@@ -309,12 +318,13 @@ export default function DisplayAdvertising() {
                   style={{ flex: 1 }} // Let motion.div grow to fill height
                 >
                   <Paper
-                    elevation={3}
+                    elevation={isLight ? 3 : 0}
                     sx={{
                       p: 4,
                       borderRadius: 3,
                       textAlign: 'center',
-                      backgroundColor: '#fff',
+                      backgroundColor: cardBg,
+                      border: cardBorder,
                       height: '100%',
                       display: 'flex',
                       flexDirection: 'column',
@@ -335,7 +345,7 @@ export default function DisplayAdvertising() {
                     >
                       {item.title}
                     </Typography>
-                    <Typography variant="body2" color="grey.700">
+                    <Typography variant="body2" color="text.secondary">
                       {item.desc}
                     </Typography>
                   </Paper>
@@ -346,7 +356,7 @@ export default function DisplayAdvertising() {
         </Container>
       </Box>
       {/* New Section: Core Insights / Comparison */}
-      <Box py={12} sx={{ backgroundColor: '#f7fafc' }}>
+      <Box py={12} sx={{ backgroundColor: sectionPrimary, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Typography
             variant="h3"
@@ -490,7 +500,7 @@ export default function DisplayAdvertising() {
       </Box>
 
       {/* New Section: Global Reach & Scale */}
-      <Box py={12} sx={{ backgroundColor: '#f0f4f8' }}>
+      <Box py={12} sx={{ backgroundColor: sectionSubtle, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Typography
             variant="h3"
@@ -523,7 +533,7 @@ export default function DisplayAdvertising() {
             ].map((item, i) => (
               <Grid item xs={12} sm={6} md={3} key={i}>
                 <Paper
-                  elevation={3}
+                  elevation={isLight ? 3 : 0}
                   sx={{
                     p: 4,
                     borderRadius: 3,
@@ -532,13 +542,14 @@ export default function DisplayAdvertising() {
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'center',
-                    backgroundColor: '#fff',
+                    backgroundColor: cardBg,
+                    border: cardBorder,
                   }}
                 >
                   <Typography variant="h5" fontWeight={700} mb={1}>
                     {item.title}
                   </Typography>
-                  <Typography variant="body2" color="grey.700">
+                  <Typography variant="body2" color="text.secondary">
                     {item.desc}
                   </Typography>
                 </Paper>
@@ -638,7 +649,7 @@ export default function DisplayAdvertising() {
       </Box>
 
       {/* Industry-specific Solutions Section */}
-      <Box py={12} sx={{ backgroundColor: '#eef2f7' }}>
+      <Box py={12} sx={{ backgroundColor: sectionSubtle, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Typography
             variant="h3"
@@ -690,11 +701,11 @@ export default function DisplayAdvertising() {
                     alt={item.title}
                     sx={{ width: '100%', height: 160, objectFit: 'cover' }}
                   />
-                  <Box sx={{ p: 3, flexGrow: 1 }}>
+                  <Box sx={{ p: 3, flexGrow: 1, bgcolor: cardBg }}>
                     <Typography variant="h6" fontWeight={700} gutterBottom>
                       {item.title}
                     </Typography>
-                    <Typography variant="body2" color="grey.700">
+                    <Typography variant="body2" color="text.secondary">
                       {item.desc}
                     </Typography>
                   </Box>
@@ -705,7 +716,7 @@ export default function DisplayAdvertising() {
         </Container>
       </Box>
       {/* Global Offices / Locations Section */}
-      <Box py={12} sx={{ backgroundColor: '#f5f5f5', color: '#333' }}>
+      <Box py={12} sx={{ backgroundColor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           {/* AdBliss label */}
           <Typography
@@ -713,7 +724,7 @@ export default function DisplayAdvertising() {
             fontWeight={700}
             align="center"
             gutterBottom
-            sx={{ color: '#172c36', mb: 1, fontSize: 50 }}
+            sx={{ color: isLight ? '#172c36' : '#f8fafc', mb: 1, fontSize: 50 }}
           >
             AdBliss
           </Typography>
@@ -732,8 +743,9 @@ export default function DisplayAdvertising() {
           <Grid container spacing={4}>
             {[
               {
-                city: 'Bengaluru(Registered Office)',
-                address: 'No. 426, 2nd Floor, Novel Tech Park, Kudlu Gate, Hosur Road, Bengaluru 560068 Karnataka',
+                city: 'Bengaluru',
+                address:
+                  '2nd Floor, Ojas Building, Shop 1316, D 9th Cross, 9th Main Rd, opp. to Tirumalagiri Venkateshwara Temple, above Harleys Fine Baking, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560078',
               },
               {
                 city: 'Patna',
@@ -741,15 +753,13 @@ export default function DisplayAdvertising() {
                   'zircon complax 3rd floor Anishabad,  oposite bharat petroleum Anishabad, Patna 800002',
               },
               {
-                city: 'Bengaluru',
-                address: '2nd Floor, Ojas Building, Shop 1316, D 9th Cross, 9th Main Rd, opp. to Tirumalagiri Venkateshwara Temple, above Harleys Fine Baking, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560078',
+                city: 'Gurugram',
+                address: '',
               },
               {
                 city: 'Dubai',
-                address:
-                  '',
+                address: '',
               },
-              
             ].map((office, i) => (
               <Grid item xs={12} sm={6} md={3} key={i}>
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
@@ -768,7 +778,7 @@ export default function DisplayAdvertising() {
                   </Typography>
                   <Typography
                     variant="body2"
-                    sx={{ whiteSpace: 'pre-line', color: '#555' }}
+                    sx={{ whiteSpace: 'pre-line', color: 'text.secondary' }}
                   >
                     {office.address}
                   </Typography>

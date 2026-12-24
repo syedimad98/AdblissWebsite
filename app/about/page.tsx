@@ -9,6 +9,7 @@ import { FaChevronRight } from 'react-icons/fa6'
 import CountUp from 'react-countup'
 import Footer from '../components/Footer'
 import Link from 'next/link'
+import { useThemeMode } from '../components/ThemeProvider'
 import {
   Box,
   Typography,
@@ -19,7 +20,6 @@ import {
   Button,
   Container,
 } from '@mui/material'
-import BrandLogo from '../components/BrandLogo'
 
 // ------------------ Interfaces ------------------
 interface Value {
@@ -48,6 +48,8 @@ interface Step {
 
 // ------------------ AnimatedCard ------------------
 const AnimatedCard: React.FC<AnimatedCardProps> = ({ value }) => {
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
   const ref = useRef<HTMLDivElement>(null)
   const [isVisible, setIsVisible] = useState(false)
 
@@ -84,7 +86,8 @@ const AnimatedCard: React.FC<AnimatedCardProps> = ({ value }) => {
         borderRadius: 4,
         textAlign: 'center',
         position: 'relative',
-        bgcolor: 'white',
+        bgcolor: isLight ? 'white' : 'rgba(18, 20, 34, 0.88)',
+        border: isLight ? 'none' : '1px solid rgba(255, 255, 255, 0.1)',
         transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
         opacity: isVisible ? 1 : 0,
         transition: 'all 0.7s ease-out',
@@ -171,6 +174,11 @@ const Page: React.FC = () => {
     { value: 33, label: 'Countries with people on the ground' },
   ]
 
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+  const sectionBg = isLight ? 'white' : 'transparent'
+  const sectionAlt = isLight ? '#FAF9F6' : 'rgba(15, 17, 28, 0.85)'
+
   const steps: Step[] = [
     {
       title: 'Research Project',
@@ -229,7 +237,7 @@ const Page: React.FC = () => {
   }, [])
 
   return (
-    <div style={{ backgroundColor: 'white' }}>
+    <div style={{ backgroundColor: sectionBg, color: isLight ? '#0f172a' : '#f8fafc', transition: 'background-color 0.4s ease' }}>
       <Header />
       {/* Hero Section */}
       <Box
@@ -348,8 +356,6 @@ const Page: React.FC = () => {
           </Grid>
         </Box>
       </Box>
-      {/* Section-3 */}
-      <BrandLogo />
       {/* section-4 */}
       <Box sx={{ p: { xs: 2, sm: 4, lg: 6 } }}>
         {/* Content Above */}
@@ -419,7 +425,7 @@ const Page: React.FC = () => {
       {/* Stats Section-5 */}
       <Box
         ref={statsRef}
-        sx={{ py: { xs: 6, md: 6 }, mt: 2, backgroundColor: '#FAF9F6' }}
+        sx={{ py: { xs: 6, md: 6 }, mt: 2, backgroundColor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}
       >
         <Typography
           variant="h3"
@@ -593,7 +599,7 @@ const Page: React.FC = () => {
 
 
 {/* section location  */}
- <Box py={12} sx={{ backgroundColor: '#f5f5f5', color: '#333' }}>
+ <Box py={12} sx={{ backgroundColor: isLight ? '#f5f5f5' : 'rgba(11, 13, 24, 0.8)', color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           {/* AdBliss label */}
           <Typography
@@ -601,7 +607,7 @@ const Page: React.FC = () => {
             fontWeight={700}
             align="center"
             gutterBottom
-            sx={{ color: '#172c36', mb: 1, fontSize: 50 }}
+            sx={{ color: isLight ? '#172c36' : '#f8fafc', mb: 1, fontSize: 50 }}
           >
             AdBliss
           </Typography>
@@ -620,8 +626,9 @@ const Page: React.FC = () => {
           <Grid container spacing={4}>
             {[
               {
-                city: 'Bengaluru(Registered Office)',
-                address: 'No. 426, 2nd Floor, Novel Tech Park, Kudlu Gate, Hosur Road, Bengaluru 560068 Karnataka',
+                city: 'Bengaluru',
+                address:
+                  '2nd Floor, Ojas Building, Shop 1316, D 9th Cross, 9th Main Rd, opp. to Tirumalagiri Venkateshwara Temple, above Harleys Fine Baking, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560078',
               },
               {
                 city: 'Patna',
@@ -629,15 +636,13 @@ const Page: React.FC = () => {
                   'zircon complax 3rd floor Anishabad,  oposite bharat petroleum Anishabad, Patna 800002',
               },
               {
-                city: 'Bengaluru',
-                address: '2nd Floor, Ojas Building, Shop 1316, D 9th Cross, 9th Main Rd, opp. to Tirumalagiri Venkateshwara Temple, above Harleys Fine Baking, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560078',
+                city: 'Gurugram',
+                address: '',
               },
               {
                 city: 'Dubai',
-                address:
-                  '',
+                address: '',
               },
-              
             ].map((office, i) => (
               <Grid item xs={12} sm={6} md={3} key={i}>
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
@@ -656,7 +661,7 @@ const Page: React.FC = () => {
                   </Typography>
                   <Typography
                     variant="body2"
-                    sx={{ whiteSpace: 'pre-line', color: '#555' }}
+                    sx={{ whiteSpace: 'pre-line', color: 'text.secondary' }}
                   >
                     {office.address}
                   </Typography>

@@ -31,7 +31,7 @@ import Footer from '../components/Footer'
 import Link from 'next/link'
 import { siteConfig } from '../../config'
 import DesktopMacOutlinedIcon from '@mui/icons-material/DesktopMacOutlined'
-import BrandLogo from '../components/BrandLogo'
+import { useThemeMode } from '../components/ThemeProvider'
 
 // FAQ Data
 const faqData = [
@@ -78,6 +78,11 @@ const faqData = [
 ]
 
 const Page = () => {
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+  const sectionAlt = isLight ? '#f8fafc' : 'rgba(15, 17, 28, 0.85)'
+  const chipBg = isLight ? 'grey.100' : 'rgba(255, 255, 255, 0.08)'
+  const faqColor = isLight ? '#0D1B2A' : '#f8fafc'
   const [expanded, setExpanded] = React.useState<number | null>(null)
 
   const handleChange =
@@ -160,7 +165,7 @@ const Page = () => {
             mt: 1,
             mb: 4,
             mx: { xs: 2, md: 25 },
-            color: '#333',
+            color: isLight ? '#333' : '#cbd5e1',
             fontSize: { xs: '1.5rem', md: '2.8rem' },
             lineHeight: 1.5,
           }}
@@ -168,7 +173,7 @@ const Page = () => {
           Engage All Decision-Makers
         </Typography>
 
-        <Box sx={{ py: 3, bgcolor: 'grey.50' }}>
+        <Box sx={{ py: 3, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
           <Container maxWidth="lg">
             <Grid container spacing={4}>
               {[
@@ -199,9 +204,6 @@ const Page = () => {
           </Container>
         </Box>
       </Box>
-
-      {/* BrandLogo */}
-      <BrandLogo />
 
       {/* ========= section -Maximize Engagement with ABM Display */}
 
@@ -396,7 +398,7 @@ const Page = () => {
       </Box>
 
       {/*============================= Key Metrics to Track Section */}
-      <Box sx={{ py: 12, bgcolor: '#f8fafc' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: 'center', mb: 8 }}>
             <Typography variant="h3" sx={{ mb: 2, fontWeight: 800 }}>
@@ -480,7 +482,7 @@ const Page = () => {
 
       {/* ========================   How ABM Display Advertising Works */}
 
-      <Box sx={{ py: 12, bgcolor: 'grey.50' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: 'center', mb: 8 }}>
             <Typography variant="h3" sx={{ mb: 3, fontWeight: 700 }}>
@@ -622,7 +624,7 @@ const Page = () => {
                             key={idx}
                             label={feature}
                             size="small"
-                            sx={{ bgcolor: 'grey.100' }}
+                            sx={{ bgcolor: chipBg, color: 'text.primary' }}
                           />
                         ))}
                       </Stack>
@@ -635,111 +637,8 @@ const Page = () => {
         </Container>
       </Box>
 
-      {/* Benefits Comparison */}
-      <Box sx={{ py: 12, bgcolor: '#f8fafc' }}>
-        <Container maxWidth="lg">
-          <Box sx={{ textAlign: 'center', mb: 8 }}>
-            <Typography variant="h3" sx={{ mb: 3, fontWeight: 800 }}>
-              ABM CTV vs Traditional TV Advertising
-            </Typography>
-            <Typography variant="h6" color="text.secondary">
-              See why account-based marketing on Connected TV (CTV) outperforms
-              traditional television ads.
-            </Typography>
-          </Box>
-          <Grid container spacing={4}>
-            <Grid item xs={12} md={6}>
-              <Card
-                sx={{
-                  p: 4,
-                  height: '100%',
-                  border: '1px solid #e5e7eb',
-                  boxShadow: '0 4px 20px rgba(5, 150, 105, 0.1)',
-                }}
-              >
-                <Typography
-                  variant="h4"
-                  sx={{ mb: 3, fontWeight: 700, color: '#059669' }}
-                >
-                  Native Advertising
-                </Typography>
-                <Stack spacing={2}>
-                  {[
-                    'Targeted to specific business accounts',
-                    'Higher engagement & interactivity',
-                    'Real-time reporting and optimization',
-                    'Greater control over frequency & reach',
-                    'Skippable & interactive ad units',
-                    'Omnichannel integration (CTV + digital)',
-                    'Measurable ROI and attribution',
-                  ].map((benefit, index) => (
-                    <Box
-                      key={index}
-                      sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
-                    >
-                      <Box
-                        sx={{
-                          width: 8,
-                          height: 8,
-                          bgcolor: '#059669',
-                          borderRadius: '50%',
-                        }}
-                      />
-                      <Typography>{benefit}</Typography>
-                    </Box>
-                  ))}
-                </Stack>
-              </Card>
-            </Grid>
-            <Grid item xs={12} md={6}>
-              <Card
-                sx={{
-                  p: 4,
-                  height: '100%',
-                  border: '1px solid #e5e7eb',
-                  boxShadow: '0 4px 20px rgba(107, 114, 128, 0.1)',
-                }}
-              >
-                <Typography
-                  variant="h4"
-                  sx={{ mb: 3, fontWeight: 700, color: '#6b7280' }}
-                >
-                  Traditional Display
-                </Typography>
-                <Stack spacing={2}>
-                  {[
-                    ' Broad, non-specific audience',
-                    'One-way, passive viewership',
-                    ' Limited or delayed measurement',
-                    'Generic message for all viewers',
-                    'Fixed ad spots, no interactivity',
-                    'Uncontrollable ad repetition',
-                    'Limited analytics & ROI visibility',
-                  ].map((limitation, index) => (
-                    <Box
-                      key={index}
-                      sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
-                    >
-                      <Box
-                        sx={{
-                          width: 8,
-                          height: 8,
-                          bgcolor: '#e5e7eb',
-                          borderRadius: '50%',
-                        }}
-                      />
-                      <Typography>{limitation}</Typography>
-                    </Box>
-                  ))}
-                </Stack>
-              </Card>
-            </Grid>
-          </Grid>
-        </Container>
-      </Box>
-
       {/* Best Practices */}
-      <Box sx={{ py: 12, bgcolor: '#f8fafc' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: 'center', mb: 8 }}>
             <Typography variant="h3" sx={{ mb: 3, fontWeight: 800 }}>
@@ -839,7 +738,7 @@ const Page = () => {
             textAlign="center"
             fontWeight="bold"
             gutterBottom
-            sx={{ color: '#0D1B2A' }}
+            sx={{ color: faqColor }}
           >
             ABM Content Syndication FAQs
           </Typography>
@@ -864,22 +763,22 @@ const Page = () => {
                 <AccordionSummary
                   expandIcon={
                     expanded === index ? (
-                      <RemoveIcon sx={{ color: '#0D1B2A' }} />
+                      <RemoveIcon sx={{ color: faqColor }} />
                     ) : (
-                      <AddIcon sx={{ color: '#0D1B2A' }} />
+                      <AddIcon sx={{ color: faqColor }} />
                     )
                   }
                 >
                   <Typography
                     fontWeight="bold"
                     fontSize="19px"
-                    sx={{ color: '#0D1B2A' }}
+                    sx={{ color: faqColor }}
                   >
                     {faq.question}
                   </Typography>
                 </AccordionSummary>
                 <AccordionDetails>
-                  <Typography sx={{ color: '#333', lineHeight: 1.6 }}>
+                  <Typography sx={{ color: isLight ? '#333' : '#cbd5e1', lineHeight: 1.6 }}>
                     {faq.answer}
                   </Typography>
                 </AccordionDetails>

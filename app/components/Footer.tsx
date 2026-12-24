@@ -2,9 +2,11 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 import { ArrowOutward } from '@mui/icons-material'
 
 export default function Footer() {
+  const router = useRouter()
   return (
     <footer className="relative border-t border-white/10 bg-[#040409]/75 backdrop-blur-md text-slate-300 pt-16 pb-10 overflow-hidden">
       <div
@@ -22,6 +24,7 @@ export default function Footer() {
                 alt="AdBliss Digital Media"
                 width={32}
                 height={32}
+                unoptimized
               />
               <span className="font-display font-bold text-xl text-white">
                 AdBliss Digital Media
@@ -31,9 +34,14 @@ export default function Footer() {
               AdBliss Digital Media LLP — AI-backed data, programmatic media,
               and creative strategy engineered for measurable brand growth.
             </p>
-            <div className="font-mono-tech text-xs text-violet-300">
+            <a
+              href="https://adblissdigital.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono-tech text-xs text-violet-300 hover:underline inline-block"
+            >
               https://adblissdigital.com
-            </div>
+            </a>
           </div>
 
           <div>
@@ -47,11 +55,14 @@ export default function Footer() {
                 { label: 'Connected TV (CTV)', href: '/ctv' },
                 { label: 'DOOH', href: '/dooh' },
                 { label: 'In-Game Advertising', href: '/in-game' },
-                { label: 'Native & Audio', href: '/native-advertising' },
+                { label: 'Native Advertising', href: '/native-advertising' },
+                { label: 'Audio Advertising', href: '/audio-advertising' },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    prefetch
+                    onMouseEnter={() => router.prefetch(item.href)}
                     className="text-slate-400 hover:text-white transition-colors"
                   >
                     {item.label}
@@ -77,6 +88,8 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    prefetch
+                    onMouseEnter={() => router.prefetch(item.href)}
                     className="text-slate-400 hover:text-white transition-colors"
                   >
                     {item.label}
@@ -94,6 +107,8 @@ export default function Footer() {
               <li>
                 <Link
                   href="/cases"
+                  prefetch
+                  onMouseEnter={() => router.prefetch('/cases')}
                   className="text-slate-400 hover:text-white transition-colors"
                 >
                   Featured Case Studies
@@ -102,6 +117,8 @@ export default function Footer() {
               <li>
                 <Link
                   href="/about"
+                  prefetch
+                  onMouseEnter={() => router.prefetch('/about')}
                   className="text-slate-400 hover:text-white transition-colors"
                 >
                   About AdBliss
@@ -110,6 +127,8 @@ export default function Footer() {
               <li>
                 <Link
                   href="/blog"
+                  prefetch
+                  onMouseEnter={() => router.prefetch('/blog')}
                   className="text-slate-400 hover:text-white transition-colors"
                 >
                   Blog & Insights
@@ -118,6 +137,8 @@ export default function Footer() {
             </ul>
             <Link
               href="/contact"
+              prefetch
+              onMouseEnter={() => router.prefetch('/contact')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white studio-glass hover:border-violet-400/60 transition-colors"
             >
               Start a Project

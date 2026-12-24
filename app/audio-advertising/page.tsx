@@ -30,9 +30,16 @@ import Link from 'next/link'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { siteConfig } from '../../config'
-import BrandLogo from '../components/BrandLogo'
+import { useThemeMode } from '../components/ThemeProvider'
 
 export default function AudioAdvertisingPage() {
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+  const sectionAlt = isLight ? '#f8fafc' : 'rgba(15, 17, 28, 0.85)'
+  const cardBg = isLight ? 'white' : 'rgba(18, 20, 34, 0.88)'
+  const cardBorder = isLight ? '1px solid rgba(15,23,42,0.08)' : '1px solid rgba(255,255,255,0.1)'
+  const headingColor = isLight ? '#1f2937' : '#f8fafc'
+
   return (
     <main>
       <Header />
@@ -259,9 +266,6 @@ export default function AudioAdvertisingPage() {
         </Container>
       </Box>
 
-      {/* Section-3 */}
-      <BrandLogo />
-
       {/* Features Section */}
       <Box sx={{ py: 12, bgcolor: 'background.default' }}>
         <Container maxWidth="lg">
@@ -361,7 +365,7 @@ export default function AudioAdvertisingPage() {
       </Box>
 
       {/* Audio Formats Section */}
-      <Box sx={{ py: 12, bgcolor: 'grey.50' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: 'center', mb: 8 }}>
             <Typography variant="h3" sx={{ mb: 3, fontWeight: 700 }}>
@@ -484,7 +488,7 @@ export default function AudioAdvertisingPage() {
           <Box sx={{ textAlign: 'center', mb: 8 }}>
             <Typography
               variant="h2"
-              sx={{ mb: 3, fontWeight: 700, color: '#1f2937' }}
+              sx={{ mb: 3, fontWeight: 700, color: headingColor }}
             >
               How It Works
             </Typography>
@@ -545,7 +549,7 @@ export default function AudioAdvertisingPage() {
                   </Box>
                   <Typography
                     variant="h5"
-                    sx={{ mb: 2, fontWeight: 600, color: '#1f2937' }}
+                    sx={{ mb: 2, fontWeight: 600, color: headingColor }}
                   >
                     {item.title}
                   </Typography>
@@ -560,13 +564,13 @@ export default function AudioAdvertisingPage() {
       </Box>
 
       {/* Targeting Section */}
-      <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: '#f8fafc' }}>
+      <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Grid container spacing={6} alignItems="center">
             <Grid item xs={12} md={6}>
               <Typography
                 variant="h2"
-                sx={{ mb: 3, fontWeight: 700, color: '#1f2937' }}
+                sx={{ mb: 3, fontWeight: 700, color: headingColor }}
               >
                 Precise Targeting
               </Typography>
@@ -615,7 +619,7 @@ export default function AudioAdvertisingPage() {
                     <Box>
                       <Typography
                         variant="h6"
-                        sx={{ mb: 1, fontWeight: 600, color: '#1f2937' }}
+                        sx={{ mb: 1, fontWeight: 600, color: headingColor }}
                       >
                         {option.title}
                       </Typography>
@@ -666,7 +670,7 @@ export default function AudioAdvertisingPage() {
           <Box sx={{ textAlign: 'center', mb: 8 }}>
             <Typography
               variant="h2"
-              sx={{ mb: 3, fontWeight: 700, color: '#1f2937' }}
+              sx={{ mb: 3, fontWeight: 700, color: headingColor }}
             >
               Why Audio Outperforms
             </Typography>
@@ -688,7 +692,7 @@ export default function AudioAdvertisingPage() {
                   height: '100%',
                   border: '2px solid #3b82f6',
                   borderRadius: 2,
-                  bgcolor: '#f8fafc',
+                  bgcolor: sectionAlt,
                 }}
               >
                 <Typography
@@ -733,7 +737,7 @@ export default function AudioAdvertisingPage() {
               >
                 <Typography
                   variant="h4"
-                  sx={{ mb: 3, fontWeight: 600, color: '#6b7280' }}
+                  sx={{ mb: 3, fontWeight: 600, color: isLight ? '#6b7280' : '#94a3b8' }}
                 >
                   Traditional Display
                 </Typography>
@@ -756,7 +760,7 @@ export default function AudioAdvertisingPage() {
                         sx={{
                           width: 20,
                           height: 20,
-                          bgcolor: '#e5e7eb',
+                          bgcolor: isLight ? '#e5e7eb' : 'rgba(255,255,255,0.1)',
                           borderRadius: '50%',
                         }}
                       />
@@ -773,14 +777,15 @@ export default function AudioAdvertisingPage() {
       </Box>
 
       {/* Success Story */}
-      <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: '#f8fafc' }}>
+      <Box sx={{ py: { xs: 8, md: 12 }, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="lg">
           <Grid container spacing={6} alignItems="center">
             <Grid item xs={12} md={6}>
               <Paper
                 elevation={0}
                 sx={{
-                  bgcolor: 'white',
+                  bgcolor: cardBg,
+                  border: cardBorder,
                   borderRadius: 3,
                   p: 5,
                   border: '1px solid #e5e7eb',
@@ -791,7 +796,7 @@ export default function AudioAdvertisingPage() {
                   sx={{
                     mb: 3,
                     fontWeight: 600,
-                    color: '#1f2937',
+                    color: headingColor,
                     lineHeight: 1.3,
                   }}
                 >
@@ -821,7 +826,7 @@ export default function AudioAdvertisingPage() {
                   <Box>
                     <Typography
                       variant="h6"
-                      sx={{ fontWeight: 600, color: '#1f2937' }}
+                      sx={{ fontWeight: 600, color: headingColor }}
                     >
                       Sarah Chen
                     </Typography>
@@ -835,7 +840,7 @@ export default function AudioAdvertisingPage() {
             <Grid item xs={12} md={6}>
               <Typography
                 variant="h2"
-                sx={{ mb: 3, fontWeight: 700, color: '#1f2937' }}
+                sx={{ mb: 3, fontWeight: 700, color: headingColor }}
               >
                 Proven Results
               </Typography>
@@ -879,7 +884,7 @@ export default function AudioAdvertisingPage() {
       </Box>
 
       {/* CTA Section */}
-      <Box sx={{ py: 12, bgcolor: 'grey.50' }}>
+      <Box sx={{ py: 12, bgcolor: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container maxWidth="md">
           <Box sx={{ textAlign: 'center' }}>
             <Typography variant="h3" sx={{ mb: 3, fontWeight: 700 }}>

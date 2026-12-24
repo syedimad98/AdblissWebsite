@@ -4,6 +4,7 @@
 import React from 'react'
 import Image from 'next/image'
 import { Box, Container, Divider } from '@mui/material'
+import { useThemeMode } from './ThemeProvider'
 
 const logos = [
   { src: '/Amazon-brand.png', alt: 'Amazon' },
@@ -20,10 +21,19 @@ const logos = [
 ]
 
 const LogosSection: React.FC = () => {
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+
   return (
     <Box
       component="section"
-      sx={{ py: 6, bgcolor: 'white', mt: 9, overflow: 'hidden' , backgroundColor:'#FAF9F6' }}
+      sx={{
+        py: 6,
+        mt: 9,
+        overflow: 'hidden',
+        backgroundColor: isLight ? '#FAF9F6' : 'rgba(11, 13, 24, 0.78)',
+        transition: 'background-color 0.4s ease',
+      }}
     >
       <Container maxWidth="lg" sx={{ position: 'relative' }}>
         <Box sx={{ display: 'flex', overflow: 'hidden' }}>
@@ -39,9 +49,12 @@ const LogosSection: React.FC = () => {
                 key={index}
                 sx={{
                   position: 'relative',
-                  width: { xs: 100, sm: 130, lg: 150 },
-                  height: { xs: 40, sm: 50, lg: 60 },
+                  width: { xs: 110, sm: 140, lg: 160 },
+                  height: { xs: 48, sm: 58, lg: 68 },
                   flexShrink: 0,
+                  bgcolor: 'rgba(255, 255, 255, 0.95)',
+                  borderRadius: 2,
+                  p: 1.25,
                 }}
               >
                 <Image

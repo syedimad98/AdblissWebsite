@@ -33,8 +33,11 @@ import CommentIcon from '@mui/icons-material/Comment'
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
 
 import Footer from '../components/Footer'
+import { useThemeMode } from '../components/ThemeProvider'
 
 export default function ContactPage() {
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
   const [formData, setFormData] = useState({
     role: '',
     firstName: '',
@@ -149,13 +152,18 @@ export default function ContactPage() {
             {/* Right Side Form */}
             <Grid item xs={12} md={6}>
               <Paper
-                elevation={8}
+                elevation={isLight ? 4 : 8}
                 sx={{
                   p: 5,
                   borderRadius: 4,
-                  background: 'rgba(13, 15, 26, 0.78)',
+                  background: isLight
+                    ? 'rgba(255, 255, 255, 0.92)'
+                    : 'rgba(13, 15, 26, 0.78)',
                   backdropFilter: 'blur(18px)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  border: isLight
+                    ? '1px solid rgba(15, 23, 42, 0.1)'
+                    : '1px solid rgba(255, 255, 255, 0.1)',
+                  transition: 'background-color 0.4s ease, border-color 0.4s ease',
                 }}
               >
                 <Typography
@@ -332,6 +340,7 @@ export default function ContactPage() {
                           textTransform: 'none',
                           borderRadius: 3,
                           background: `linear-gradient(135deg, ${siteConfig.colors.primary}, ${siteConfig.colors.secondary})`,
+                          color: '#ffffff',
                           transition: '0.3s',
                           '&:hover': {
                             transform: 'translateY(-2px)',
@@ -366,7 +375,10 @@ export default function ContactPage() {
       p: 4,
       textAlign: 'center',
       maxWidth: 400,
-      background: 'transparent',
+      background: isLight ? '#ffffff' : '#0d0f1a',
+      border: isLight
+        ? '1px solid rgba(15, 23, 42, 0.1)'
+        : '1px solid rgba(255, 255, 255, 0.12)',
       boxShadow: 6,
     },
   }}
@@ -400,81 +412,6 @@ export default function ContactPage() {
     Close
   </Button>
 </Dialog>
-
-{/* section Location  */}
- <Box py={12} sx={{ backgroundColor: 'rgba(13, 15, 26, 0.55)', color: '#f8fafc' }}>
-        <Container maxWidth="lg">
-          {/* AdBliss label */}
-          <Typography
-            variant="subtitle1"
-            fontWeight={700}
-            align="center"
-            gutterBottom
-            sx={{ color: '#172c36', mb: 1, fontSize: 50 }}
-          >
-            AdBliss
-          </Typography>
-
-          {/* Main heading */}
-          <Typography
-            variant="h3"
-            fontWeight={800}
-            align="center"
-            gutterBottom
-            sx={{ mb: 6 }}
-          >
-            Global impact, local touch.
-          </Typography>
-
-          <Grid container spacing={4}>
-            {[
-              {
-                city: 'Bengaluru(Registered office)',
-                address: 'No. 426, 2nd Floor, Novel Tech Park, Kudlu Gate, Hosur Road, Bengaluru 560068 Karnataka',
-              },
-              {
-                city: 'Patna',
-                address:
-                  'zircon complax 3rd floor Anishabad,  oposite bharat petroleum Anishabad, Patna 800002',
-              },
-              {
-                city: 'Bengaluru',
-                address: '2nd Floor, Ojas Building, Shop 1316, D 9th Cross, 9th Main Rd, opp. to Tirumalagiri Venkateshwara Temple, above Harleys Fine Baking, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560078',
-              },
-              {
-                city: 'Dubai',
-                address:
-                  '',
-              },
-              
-            ].map((office, i) => (
-              <Grid item xs={12} sm={6} md={3} key={i}>
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-                  <Typography
-                    variant="h6"
-                    fontWeight={700}
-                    sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
-                  >
-                    <Box
-                      component="span"
-                      sx={{ color: '#8a2be2', display: 'inline-block' }}
-                    >
-                      📍
-                    </Box>
-                    {office.city}
-                  </Typography>
-                  <Typography
-                    variant="body2"
-                    sx={{ whiteSpace: 'pre-line', color: '#555' }}
-                  >
-                    {office.address}
-                  </Typography>
-                </Box>
-              </Grid>
-            ))}
-          </Grid>
-        </Container>
-      </Box>
 
 {/* footer */}
 <Footer/>

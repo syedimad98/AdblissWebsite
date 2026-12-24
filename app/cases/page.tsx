@@ -26,6 +26,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility'
 import TrendingUpIcon from '@mui/icons-material/TrendingUp'
 import BusinessIcon from '@mui/icons-material/Business'
 import HeadphonesIcon from '@mui/icons-material/Headphones'
+import { useThemeMode } from '../components/ThemeProvider'
 
 const caseStudies = [
   {
@@ -90,6 +91,10 @@ const adFormats = [
 ]
 
 export default function CasesPage() {
+  const { themeMode } = useThemeMode()
+  const isLight = themeMode === 'light'
+  const sectionAlt = isLight ? '#f9fafc' : 'rgba(15, 17, 28, 0.85)'
+
   return (
     <>
       <Header />
@@ -191,7 +196,7 @@ export default function CasesPage() {
       </Container>
 
       {/* Industry Expertise */}
-      <Box sx={{ py: 12, background: '#f9fafc' }}>
+      <Box sx={{ py: 12, background: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container>
           <Typography variant="h4" fontWeight={800} textAlign="center" mb={6}>
             Industry Expertise 🌎
@@ -293,7 +298,7 @@ export default function CasesPage() {
       </Box>
 
       {/* Additional Section: Advertisement Trends */}
-      <Box sx={{ py: 12, background: '#f9fafc' }}>
+      <Box sx={{ py: 12, background: sectionAlt, color: 'text.primary', transition: 'background-color 0.4s ease' }}>
         <Container>
           <Typography variant="h4" fontWeight={800} textAlign="center" mb={6}>
             Emerging Advertising Trends
@@ -366,7 +371,9 @@ export default function CasesPage() {
       {/* CTA */}
       <Box
         sx={{
-          background: '#eef2f7',
+          background: isLight ? '#eef2f7' : 'rgba(11, 13, 24, 0.85)',
+          color: 'text.primary',
+          transition: 'background-color 0.4s ease',
           py: 12,
           textAlign: 'center',
         }}

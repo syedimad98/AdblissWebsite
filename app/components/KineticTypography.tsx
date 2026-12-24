@@ -30,8 +30,7 @@ export function KineticHeading({
   const reduced = usePrefersReducedMotion()
   const isTouch = useIsTouchDevice()
 
-  const tokens =
-    mode === 'chars' ? children.split('') : children.split(' ')
+  const words = children.split(' ')
 
   const handleMouseEnter = () => {
     if (reduced || isTouch || !ref.current) return
@@ -61,15 +60,29 @@ export function KineticHeading({
       className={`kt-heading cursor-default ${className}`}
     >
       <span aria-hidden="true" className="inline">
-        {tokens.map((token, idx) => (
-          <span
-            key={idx}
-            className="kt-token inline-block will-change-transform"
-          >
-            {token === ' ' ? '\u00A0' : token}
-            {mode === 'words' && idx < tokens.length - 1 ? '\u00A0' : ''}
-          </span>
-        ))}
+        {mode === 'chars'
+          ? words.map((word, wIdx) => (
+              <span key={wIdx} className="inline-block whitespace-nowrap">
+                {word.split('').map((char, cIdx) => (
+                  <span
+                    key={cIdx}
+                    className="kt-token inline-block will-change-transform"
+                  >
+                    {char}
+                  </span>
+                ))}
+                {wIdx < words.length - 1 ? '\u00A0' : ''}
+              </span>
+            ))
+          : words.map((word, idx) => (
+              <span
+                key={idx}
+                className="kt-token inline-block will-change-transform"
+              >
+                {word}
+                {idx < words.length - 1 ? '\u00A0' : ''}
+              </span>
+            ))}
       </span>
     </Tag>
   )
