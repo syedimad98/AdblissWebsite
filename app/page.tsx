@@ -326,40 +326,48 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SERVICES.map((service) => {
+            {SERVICES.map((service, idx) => {
               const Icon = service.icon
               return (
-                <Link
+                <motion.div
                   key={service.title}
-                  href={service.href}
-                  prefetch
-                  onMouseEnter={() => router.prefetch(service.href)}
-                  className="group rounded-2xl studio-glass studio-glass-hover p-7 flex flex-col justify-between"
+                  initial={reduced ? false : { opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.38, delay: idx * 0.05, ease: 'easeOut' }}
+                  className="h-full"
                 >
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <span className="font-mono-tech text-xs text-slate-400">
-                        {service.tag}
-                      </span>
-                      <div
-                        className="w-11 h-11 rounded-xl flex items-center justify-center border border-white/10"
-                        style={{ backgroundColor: `${service.accent}22` }}
-                      >
-                        <Icon sx={{ color: service.accent, fontSize: 22 }} />
+                  <Link
+                    href={service.href}
+                    prefetch
+                    onMouseEnter={() => router.prefetch(service.href)}
+                    className="group h-full rounded-2xl studio-glass studio-glass-hover p-7 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-6">
+                        <span className="font-mono-tech text-xs text-slate-400">
+                          {service.tag}
+                        </span>
+                        <div
+                          className="w-11 h-11 rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform duration-300"
+                          style={{ backgroundColor: `${service.accent}22` }}
+                        >
+                          <Icon sx={{ color: service.accent, fontSize: 22 }} />
+                        </div>
                       </div>
+                      <h3 className="font-display text-2xl font-bold text-white mb-3 group-hover:text-violet-300 transition-colors">
+                        {service.title}
+                      </h3>
+                      <p className="text-slate-400 text-sm leading-relaxed mb-6">
+                        {service.desc}
+                      </p>
                     </div>
-                    <h3 className="font-display text-2xl font-bold text-white mb-3 group-hover:text-violet-300 transition-colors">
-                      {service.title}
-                    </h3>
-                    <p className="text-slate-400 text-sm leading-relaxed mb-6">
-                      {service.desc}
-                    </p>
-                  </div>
-                  <div className="inline-flex items-center gap-2 text-sm font-semibold text-violet-300 group-hover:gap-3 transition-all">
-                    Explore Solution
-                    <ArrowOutward sx={{ fontSize: 16 }} />
-                  </div>
-                </Link>
+                    <div className="inline-flex items-center gap-2 text-sm font-semibold text-violet-300 group-hover:gap-3 transition-all">
+                      Explore Solution
+                      <ArrowOutward sx={{ fontSize: 16 }} />
+                    </div>
+                  </Link>
+                </motion.div>
               )
             })}
           </div>
@@ -572,8 +580,15 @@ export default function Home() {
               { end: 95, suffix: '%', label: 'Client Satisfaction' },
               { end: 3.2, decimals: 1, suffix: 'x', label: 'Average ROI Lift' },
               { end: 120, suffix: 'M+', label: 'Monthly Reach' },
-            ].map((stat) => (
-              <div key={stat.label} className="rounded-2xl studio-glass p-8">
+            ].map((stat, idx) => (
+              <motion.div
+                key={stat.label}
+                initial={reduced ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.35, delay: idx * 0.07, ease: 'easeOut' }}
+                className="rounded-2xl studio-glass studio-glass-hover p-8"
+              >
                 <div className="font-display text-4xl sm:text-5xl font-bold chrome-text mb-2">
                   <CountUp
                     end={stat.end}
@@ -587,7 +602,7 @@ export default function Home() {
                 <div className="font-mono-tech text-xs uppercase tracking-widest text-slate-400">
                   {stat.label}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -605,16 +620,21 @@ export default function Home() {
             </h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {INDUSTRIES.map((industry) => (
-              <div
+            {INDUSTRIES.map((industry, idx) => (
+              <motion.div
                 key={industry}
-                className="rounded-2xl studio-glass px-6 py-5 flex items-center justify-between"
+                initial={reduced ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.3, delay: idx * 0.05, ease: 'easeOut' }}
+                whileHover={reduced ? undefined : { y: -3, scale: 1.01 }}
+                className="rounded-2xl studio-glass studio-glass-hover px-6 py-5 flex items-center justify-between"
               >
                 <span className="font-display font-semibold text-white">
                   {industry}
                 </span>
-                <span className="w-2 h-2 rounded-full bg-violet-400" />
-              </div>
+                <span className="w-2.5 h-2.5 rounded-full bg-violet-400 animate-pulse" />
+              </motion.div>
             ))}
           </div>
         </div>
@@ -630,8 +650,15 @@ export default function Home() {
             Trusted by Category Leaders
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
-            {TESTIMONIALS.map((t) => (
-              <div key={t.author} className="rounded-2xl studio-glass p-8">
+            {TESTIMONIALS.map((t, idx) => (
+              <motion.div
+                key={t.author}
+                initial={reduced ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.38, delay: idx * 0.1, ease: 'easeOut' }}
+                className="rounded-2xl studio-glass studio-glass-hover p-8"
+              >
                 <p className="text-lg text-slate-200 leading-relaxed mb-6">
                   “{t.quote}”
                 </p>
@@ -641,7 +668,7 @@ export default function Home() {
                 <div className="font-mono-tech text-xs text-slate-400">
                   {t.company}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -649,12 +676,14 @@ export default function Home() {
 
       {/* 9. Contact & Project Inquiry CTA */}
       <section className="reveal-section py-28 relative overflow-hidden">
-        <div
+        <motion.div
           aria-hidden="true"
+          animate={reduced ? undefined : { scale: [1, 1.12, 1], opacity: [0.7, 1, 0.7] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.22), transparent 60%)',
+              'radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.24), transparent 60%)',
           }}
         />
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">

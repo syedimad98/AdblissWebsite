@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import gsap from 'gsap'
+import { motion } from 'framer-motion'
 import { ArrowForward, PlayArrow } from '@mui/icons-material'
 import { MagneticButton, usePrefersReducedMotion } from './MotionPrimitives'
 import { KineticParagraph, KineticSentence } from './KineticTypography'
@@ -33,15 +34,27 @@ export default function Hero() {
       className="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden studio-grid-bg"
     >
       {/* Volumetric background glows */}
-      <div
+      <motion.div
         aria-hidden="true"
+        animate={
+          reduced
+            ? undefined
+            : { x: [0, 32, -16, 0], y: [0, 24, -12, 0], scale: [1, 1.08, 0.96, 1] }
+        }
+        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full blur-[130px] pointer-events-none"
-        style={{ background: 'rgba(124, 58, 237, 0.22)' }}
+        style={{ background: 'rgba(124, 58, 237, 0.24)' }}
       />
-      <div
+      <motion.div
         aria-hidden="true"
+        animate={
+          reduced
+            ? undefined
+            : { x: [0, -28, 18, 0], y: [0, -22, 14, 0], scale: [1, 1.1, 0.95, 1] }
+        }
+        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute bottom-0 right-0 w-[480px] h-[480px] rounded-full blur-[140px] pointer-events-none"
-        style={{ background: 'rgba(34, 211, 238, 0.14)' }}
+        style={{ background: 'rgba(34, 211, 238, 0.16)' }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
